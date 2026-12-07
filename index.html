@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hệ thống báo cáo định kỳ - UBND phường Thới Hòa</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">Báo cáo định kỳ</a>
+  <span class="sp"></span>
+  <a class="btn" href="tong-hop.html">Tổng hợp (đơn vị đầu mối)</a>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker" id="kicker"></p>
+    <h1>Hệ thống nhập và tổng hợp báo cáo định kỳ</h1>
+    <p class="lead">Đơn vị nhập số liệu trực tiếp trên trang, bấm <b>Nộp báo cáo</b> để lấy tệp <code>.json</code> gửi đơn vị đầu mối qua hệ thống quản lý văn bản, Zalo hoặc thư điện tử. Đơn vị đầu mối nạp các tệp vào trang <b>Tổng hợp</b> để có bảng số liệu toàn phường và dự thảo báo cáo tổng hợp.</p>
+    <p class="meta">Bài làm tự lưu trên máy đang dùng, không gửi lên máy chủ nào.</p>
+  </section>
+
+  <section class="sec" id="ho-so">
+    <h2>Bước 1. Thông tin đơn vị báo cáo</h2>
+    <div class="gform">
+      <label>Đơn vị <select data-h="donVi"><option value="">- Chọn đơn vị -</option></select></label>
+      <label>Người lập báo cáo <input data-h="nguoiLap" autocomplete="name"></label>
+      <label>Chức vụ người lập <input data-h="chucVu" placeholder="Chuyên viên"></label>
+      <label>Điện thoại liên hệ <input data-h="dienThoai" inputmode="tel"></label>
+      <label>Người ký báo cáo <input data-h="nguoiKy"></label>
+      <label>Chức vụ người ký <input data-h="chucVuKy" placeholder="Trưởng phòng"></label>
+    </div>
+    <div class="row"><span class="saved" id="saved"></span></div>
+  </section>
+
+  <section class="sec">
+    <h2>Bước 2. Chọn mẫu báo cáo</h2>
+    <p class="hd">Tiến độ hiển thị cho kỳ báo cáo hiện tại. Có thể chọn kỳ khác sau khi mở mẫu.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Quy trình</h2>
+    <ol class="steps">
+      <li>Nhập thông tin đơn vị ở Bước 1 (chỉ làm một lần trên mỗi máy).</li>
+      <li>Mở mẫu, chọn kỳ, nhập số liệu. Ô có dấu <b style="color:#B42318">*</b> là bắt buộc; tỷ lệ % tự tính.</li>
+      <li>Bấm <b>Xem / In</b> để có bản báo cáo đúng thể thức, trình lãnh đạo ký.</li>
+      <li>Bấm <b>Nộp báo cáo</b> để tải tệp <code>.json</code>, gửi kèm bản ký số cho đơn vị đầu mối.</li>
+      <li>Đơn vị đầu mối mở trang <a href="tong-hop.html">Tổng hợp</a>, kéo thả các tệp vào để tổng hợp.</li>
+    </ol>
+    <details>
+      <summary>Lưu ý để không mất số liệu</summary>
+      <ul>
+        <li>Số liệu lưu trên trình duyệt của máy đang dùng; sẽ mất nếu dùng cửa sổ ẩn danh, xóa dữ liệu trình duyệt hoặc đổi máy.</li>
+        <li>Tệp <code>.json</code> đã nộp chính là bản sao lưu: khi cần sửa, mở mẫu và bấm <b>Mở tệp</b> để nạp lại.</li>
+        <li>Nút dưới đây sao lưu/khôi phục toàn bộ báo cáo đang có trên máy.</li>
+      </ul>
+      <div class="row">
+        <button class="btn" data-act="saoluu">Tải bản sao lưu toàn bộ</button>
+        <label class="btn">Khôi phục từ bản sao lưu<input type="file" accept=".json" id="khoiphuc" hidden></label>
+      </div>
+    </details>
+  </section>
+</main>
+
+<script src="assets/cau-hinh.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const { CH, $, $$, esc, ls, layHoSo, luuHoSo, kyHienTai, kyNhan, demDaNhap, truongNhap, taiJSON, docTep } = BC;
+  $('#kicker').textContent = CH.coQuanCapTren + ' ' + CH.coQuan;
+  const sel = $('[data-h=donVi]');
+  CH.donVi.forEach(d => sel.insertAdjacentHTML('beforeend', `<option value="${esc(d.id)}">${esc(d.ten)}</option>`));
+  const hs = layHoSo();
+  $$('[data-h]').forEach(f => { f.value = hs[f.dataset.h] || ''; });
+  let tm;
+  document.addEventListener('input', e => {
+    if (!e.target.matches('[data-h]')) return;
+    clearTimeout(tm);
+    tm = setTimeout(() => {
+      const h = {}; $$('[data-h]').forEach(f => { if (f.value.trim()) h[f.dataset.h] = f.value.trim(); });
+      $('#saved').textContent = luuHoSo(h) ? 'Đã lưu thông tin đơn vị lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'Trình duyệt không cho lưu';
+    }, 400);
+  });
+  sel.addEventListener('change', () => sel.dispatchEvent(new Event('input', { bubbles: true })));
+
+  const LOAI = { thang: 'Hằng tháng', quy: 'Hằng quý', '6thang': '6 tháng', nam: 'Hằng năm' };
+  $('#cards').innerHTML = CH.mau.map(m => {
+    const ky = kyHienTai(m.kyLoai), st = ls.get(`bc:${m.id}:${ky}`), n = truongNhap(m).length, k = st ? demDaNhap(m, st.v) : 0;
+    const nop = st && st.nop ? ` · đã nộp lúc ${BC.thoiGian(st.nop)}` : '';
+    return `<a class="card" style="--c:${esc(m.mauSac || '#1F4E8C')}" href="bao-cao.html?mau=${encodeURIComponent(m.id)}">
+      <span class="code">${esc(m.kyHieu)} · ${LOAI[m.kyLoai]}</span>
+      <span class="t">${esc(m.ten)}</span>
+      <span class="m">${esc(m.moTa || '')}</span>
+      <span class="m">Hạn gửi: ${esc(m.han || '-')}</span>
+      <span class="pr"><i style="width:${n ? Math.min(100, k / n * 100) : 0}%"></i></span>
+      <span class="pn">Kỳ ${esc(kyNhan(ky))}: ${k ? `đã nhập ${k}/${n} chỉ tiêu` : `${n} chỉ tiêu cần nhập`}${nop}</span>
+    </a>`;
+  }).join('');
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-act=saoluu]')) {
+      const o = { ungDung: CH.ungDung, loai: 'sao-luu', taoLuc: new Date().toISOString(), du: {} };
+      ls.keys().forEach(k => o.du[k] = ls.get(k));
+      taiJSON(`SaoLuu_BaoCao_${new Date().toISOString().slice(0, 10)}.json`, o);
+    }
+  });
+  $('#khoiphuc').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const o = await docTep(f);
+    if (!o || o.ungDung !== CH.ungDung || o.loai !== 'sao-luu') { alert('Tệp này không phải bản sao lưu của hệ thống. Không có thay đổi nào.'); return; }
+    if (!confirm(`Bản sao lưu tạo lúc ${BC.thoiGian(o.taoLuc)}, gồm ${Object.keys(o.du).length} mục.\nGhi đè lên dữ liệu đang có trên máy này?`)) return;
+    Object.entries(o.du).forEach(([k, v]) => ls.set(k, v));
+    location.reload();
+  });
+})();
+</script>
+</body></html>

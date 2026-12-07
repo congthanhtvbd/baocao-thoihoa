@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tổng hợp báo cáo định kỳ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">← Trang chính</a>
+  <select id="chonMau" aria-label="Mẫu báo cáo"></select>
+  <span id="kyChon" style="display:flex;gap:6px"></span>
+  <span class="sp"></span>
+  <button class="btn" data-act="csv">Xuất Excel (CSV)</button>
+  <button class="btn" data-act="luu">Tải bản tổng hợp</button>
+  <button class="btn pri" data-act="xem">Dự thảo báo cáo</button>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero"></section>
+
+  <section class="sec">
+    <h2>1. Nạp tệp báo cáo của các đơn vị</h2>
+    <label class="drop" id="drop">
+      <b>Kéo thả các tệp .json vào đây</b> hoặc bấm để chọn (chọn được nhiều tệp một lúc).<br>
+      <span class="hd" style="display:inline">Nhận cả tệp "bản tổng hợp" đã tải trước đó. Tệp thuộc mẫu/kỳ khác sẽ tự xếp vào đúng mẫu/kỳ.</span>
+      <input type="file" accept=".json" multiple id="tep" hidden>
+    </label>
+    <div id="nhatKy"></div>
+  </section>
+
+  <section class="sec">
+    <h2>2. Tình hình gửi báo cáo</h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="tblwrap"><table id="tt"></table></div>
+    <div class="row"><span class="sp"></span><button class="btn warn nho" data-act="xoahet">Xóa toàn bộ tệp đã nạp của kỳ này</button></div>
+  </section>
+
+  <section class="sec" id="secSo">
+    <h2>3. Số liệu tổng hợp</h2>
+    <div class="tblwrap"><table class="tbl-th" id="bangSo"></table></div>
+    <p class="hd">Tỷ lệ "Toàn phường" được tính lại từ tổng tử số và tổng mẫu số; chỉ tiêu % đơn vị tự nhập lấy bình quân.</p>
+    <div id="bieuDo"></div>
+  </section>
+
+  <section class="sec" id="secKhac"></section>
+</main>
+
+<dialog id="dlg">
+  <div class="dh"><b>Dự thảo báo cáo tổng hợp</b><span class="sp"></span><button class="btn pri" data-act="in">In / Lưu PDF</button><button class="btn" data-act="dong">Đóng</button></div>
+  <div class="preview" id="pv"></div>
+</dialog>
+<div id="in"></div>
+
+<script src="assets/cau-hinh.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const B = BC, { CH, $, $$, esc, ls, fmtSo } = B;
+  const q = new URLSearchParams(location.search);
+  let mau = B.layMau(q.get('mau')) || CH.mau[0];
+  let ky = q.get('ky') && B.kyTach(q.get('ky')) ? q.get('ky') : B.kyHienTai(mau.kyLoai);
+  const KEY = (m = mau.id, k = ky) => `th:${m}:${k}`;
+  const layDS = () => ls.get(KEY()) || {};
+  const dsGoi = () => { const o = layDS(); return CH.donVi.map(d => o[d.id]).filter(Boolean).concat(Object.keys(o).filter(k => !B.layDonVi(k)).map(k => o[k])); };
+
+  $('#chonMau').innerHTML = CH.mau.map(m => `<option value="${esc(m.id)}"${m === mau ? ' selected' : ''}>${esc(m.kyHieu)} - ${esc(m.ten)}</option>`).join('');
+  function ganKy() { B.boChonKy($('#kyChon'), mau.kyLoai, ky, ma => { ky = ma; ve(); }); }
+  $('#chonMau').addEventListener('change', e => { mau = B.layMau(e.target.value); ky = B.kyHienTai(mau.kyLoai); ganKy(); ve(); });
+  ganKy();
+
+  /* ---------- nạp tệp ---------- */
+  async function napTep(files) {
+    const log = [];
+    for (const f of files) {
+      const o = await B.docTep(f);
+      const ds = o && o.loai === 'tong-hop' && Array.isArray(o.baoCao) && o.ungDung === CH.ungDung ? o.baoCao : [o];
+      for (const g of ds) {
+        const r = B.xacThuc(g);
+        if (!r.ok) { log.push(`<li class="no"><b>${esc(f.name)}</b>: ${esc(r.loi)} - bỏ qua.</li>`); continue; }
+        if (r.canhBao.some(c => c.includes('mã kiểm tra')) && !confirm(`Tệp ${f.name} (${g.tenDonVi}) đã bị sửa nội dung ngoài hệ thống.\nVẫn nạp tệp này?`)) { log.push(`<li class="no"><b>${esc(f.name)}</b>: tệp bị sửa ngoài hệ thống - không nạp.</li>`); continue; }
+        const k = KEY(g.mau, g.ky), cu = ls.get(k) || {}, old = cu[g.donVi];
+        if (old && new Date(old.taoLuc) > new Date(g.taoLuc)) { log.push(`<li><b>${esc(f.name)}</b>: cũ hơn tệp đã nạp của ${esc(g.tenDonVi)} - bỏ qua.</li>`); continue; }
+        cu[g.donVi] = g; ls.set(k, cu);
+        const khac = g.mau !== mau.id || g.ky !== ky ? ` <i>(xếp vào ${esc(B.layMau(g.mau).kyHieu)} ${esc(B.kyNhan(g.ky))})</i>` : '';
+        log.push(`<li><b>${esc(g.tenDonVi)}</b> - ${old ? 'thay bản cũ' : 'đã nạp'}${khac}${r.canhBao.length ? `<ul class="cb-list">${r.canhBao.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</li>`);
+      }
+    }
+    $('#nhatKy').innerHTML = log.length ? `<details open><summary>Kết quả nạp ${files.length} tệp</summary><ul>${log.join('')}</ul></details>` : '';
+    ve();
+  }
+  $('#tep').addEventListener('change', e => { napTep([...e.target.files]); e.target.value = ''; });
+  const dz = $('#drop');
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('on'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('on'); }));
+  dz.addEventListener('drop', e => napTep([...e.dataTransfer.files].filter(f => /\.json$/i.test(f.name))));
+
+  /* ---------- hiển thị ---------- */
+  const tenNgan = d => d.ten.replace(/^Phòng /, '').replace(/ phường$/, '');
+  function ve() {
+    history.replaceState(null, '', `?mau=${encodeURIComponent(mau.id)}&ky=${ky}`);
+    document.documentElement.style.setProperty('--acc', mau.mauSac || '#1F4E8C');
+    $('#hero').innerHTML = `<p class="kicker">Đơn vị đầu mối: ${esc(CH.donViDauMoi)} · ${esc(mau.kyHieu)}</p>
+      <h1>Tổng hợp ${esc(mau.ten.charAt(0).toLowerCase() + mau.ten.slice(1))} ${esc(B.kyNhan(ky))}</h1>
+      <p class="meta">Hạn gửi: ${esc(mau.han || '-')}. Dữ liệu chỉ nằm trên máy này.</p>`;
+    const o = layDS(), ds = dsGoi();
+    const kq = B.tongHop(mau, ds);
+
+    /* trạng thái */
+    const cb = g => { const r = B.xacThuc(g); return r.ok ? r.canhBao : [r.loi]; };
+    $('#tt').innerHTML = `<thead><tr><th>Đơn vị</th><th>Trạng thái</th><th>Người lập</th><th>Thời điểm lập</th><th>Lưu ý</th><th></th></tr></thead><tbody>
+      ${CH.donVi.map(d => { const g = o[d.id]; return `<tr><td>${esc(d.ten)}</td>
+        <td class="c">${g ? '<span class="badge ok">Đã gửi</span>' : '<span class="badge no">Chưa gửi</span>'}</td>
+        <td>${g ? esc(g.nguoiLap) + (g.dienThoai ? `<br><small>${esc(g.dienThoai)}</small>` : '') : ''}</td>
+        <td>${g ? esc(B.thoiGian(g.taoLuc)) : ''}</td>
+        <td>${g ? cb(g).map(c => `<span class="badge cb">${esc(c)}</span>`).join(' ') : ''}</td>
+        <td class="c">${g ? `<button class="btn nho" data-act="xemdv" data-dv="${esc(d.id)}">Xem</button> <button class="btn nho warn" data-act="bo" data-dv="${esc(d.id)}" aria-label="Bỏ tệp">✕</button>` : ''}</td></tr>`; }).join('')}</tbody>`;
+
+    const tlChinh = kq.chiTieu.filter(c => c.t.loai !== 'so').slice(0, 3);
+    $('#kpis').innerHTML = `<div class="kpi"><div class="v">${ds.length}/${CH.donVi.length}</div><div class="l">đơn vị đã gửi báo cáo</div></div>` +
+      tlChinh.map(c => `<div class="kpi"><div class="v">${B.giaTriCT(c.t, c.toan)}</div><div class="l">${esc(c.t.nhan)} (toàn phường)</div></div>`).join('');
+
+    /* bảng số */
+    const dvCot = CH.donVi.filter(d => o[d.id]);
+    $('#secSo').hidden = !kq.chiTieu.length;
+    $('#bangSo').innerHTML = !ds.length ? '<tbody><tr><td>Chưa có tệp báo cáo nào cho kỳ này.</td></tr></tbody>' :
+      `<thead><tr><th>TT</th><th>Chỉ tiêu</th><th>ĐVT</th>${dvCot.map(d => `<th>${esc(tenNgan(d))}</th>`).join('')}<th>Toàn phường</th></tr></thead><tbody>
+      ${kq.chiTieu.map((c, i) => `<tr><td class="c">${i + 1}</td><td>${esc(c.t.nhan)}</td><td class="c">${c.t.loai === 'so' ? esc(c.t.donViTinh || '') : '%'}</td>${dvCot.map(d => `<td class="r">${B.giaTriCT(c.t, c.theoDV[d.id])}</td>`).join('')}<td class="r"><b>${B.giaTriCT(c.t, c.toan)}</b></td></tr>`).join('')}</tbody>`;
+
+    /* biểu đồ tỷ lệ */
+    $('#bieuDo').innerHTML = ds.length ? kq.chiTieu.filter(c => c.t.loai !== 'so').map(c => `<div class="chart"><h4>${esc(c.t.nhan)}</h4>
+      ${dvCot.map(d => { const v = c.theoDV[d.id]; return `<div class="r"><span>${esc(tenNgan(d))}</span><span class="tr"><i style="width:${v === null ? 0 : Math.min(100, v)}%"></i></span><span class="v">${B.giaTriCT(c.t, v)}</span></div>`; }).join('')}
+      <div class="r toan"><span>Toàn phường</span><span class="tr"><i style="width:${c.toan === null ? 0 : Math.min(100, c.toan)}%"></i></span><span class="v">${B.giaTriCT(c.t, c.toan)}</span></div></div>`).join('') : '';
+
+    /* nội dung khác */
+    let h = '';
+    kq.chon.forEach(c => { h += `<h3>${esc(c.t.nhan)}</h3><ul>${Object.entries(c.dem).map(([k, v]) => `<li>${esc(k)}: <b>${v.length}</b>${v.length ? ' - ' + v.map(id => esc(tenNgan(B.layDonVi(id) || { ten: id }))).join('; ') : ''}</li>`).join('')}</ul>`; });
+    kq.bang.forEach(b => {
+      h += `<h3>${esc(b.t.nhan)}</h3>` + (b.rows.length ? `<div class="tblwrap"><table><thead><tr><th>Đơn vị</th>${b.t.cot.map(c => `<th>${esc(c.nhan)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr><td>${esc(r._dv)}</td>${b.t.cot.map(c => `<td${c.loai === 'so' ? ' class="r"' : ''}>${c.loai === 'so' ? fmtSo(r[c.id]) : c.loai === 'ngay' ? B.fmtNgay(r[c.id]) : esc(r[c.id] ?? '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="hd">Chưa có.</p>');
+    });
+    kq.vanBan.forEach(v => { h += `<h3>${esc(v.t.nhan)}</h3>` + (v.ds.length ? `<ul>${v.ds.map(x => `<li><b>${esc(tenNgan(B.layDonVi(x.dv) || { ten: x.dv }))}:</b> ${esc(x.v).replace(/\n+/g, '<br>')}</li>`).join('')}</ul>` : '<p class="hd">Chưa có.</p>'); });
+    $('#secKhac').innerHTML = `<h2>4. Nội dung đánh giá, nhiệm vụ của các đơn vị</h2>` + (ds.length ? h : '<p class="hd">Chưa có tệp báo cáo nào.</p>');
+  }
+
+  /* ---------- xuất ---------- */
+  function xuatCSV() {
+    const ds = dsGoi(); if (!ds.length) { alert('Chưa có số liệu để xuất.'); return; }
+    const kq = B.tongHop(mau, ds), o = layDS(), dvCot = CH.donVi.filter(d => o[d.id]);
+    const rows = [[`Tổng hợp ${mau.ten} ${B.kyNhan(ky)}`], [], ['TT', 'Chỉ tiêu', 'ĐVT', ...dvCot.map(d => d.ten), 'Toàn phường']];
+    const so = v => v === null || v === undefined ? '' : String(v).replace('.', ',');
+    kq.chiTieu.forEach((c, i) => rows.push([i + 1, c.t.nhan, c.t.loai === 'so' ? (c.t.donViTinh || '') : '%', ...dvCot.map(d => so(c.theoDV[d.id])), so(c.toan)]));
+    kq.chon.forEach(c => { rows.push([], [c.t.nhan]); Object.entries(c.dem).forEach(([k, v]) => rows.push(['', k, v.length, v.map(id => (B.layDonVi(id) || {}).ten || id).join('; ')])); });
+    kq.bang.forEach(b => { rows.push([], [b.t.nhan], ['Đơn vị', ...b.t.cot.map(c => c.nhan)]); b.rows.forEach(r => rows.push([r._dv, ...b.t.cot.map(c => c.loai === 'so' ? so(r[c.id]) : c.loai === 'ngay' ? B.fmtNgay(r[c.id]) : (r[c.id] ?? ''))])); });
+    kq.vanBan.forEach(v => { rows.push([], [v.t.nhan]); v.ds.forEach(x => rows.push([(B.layDonVi(x.dv) || {}).ten || x.dv, x.v])); });
+    B.taiCSV(`TongHop_${B.khongDau(mau.id)}_${ky}.csv`, rows);
+  }
+  const duThao = () => B.vanBanTongHop(mau, ky, dsGoi(), B.layHoSo());
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'csv') xuatCSV();
+    else if (a === 'luu') { const ds = dsGoi(); if (!ds.length) return alert('Chưa có tệp nào để lưu.'); B.taiJSON(`BanTongHop_${B.khongDau(mau.id)}_${ky}.json`, { ungDung: CH.ungDung, loai: 'tong-hop', mau: mau.id, ky, taoLuc: new Date().toISOString(), baoCao: ds }); }
+    else if (a === 'xem') { if (!dsGoi().length) return alert('Chưa có tệp báo cáo nào cho kỳ này.'); $('#pv').innerHTML = duThao(); $('#dlg').showModal(); }
+    else if (a === 'xemdv') { $('#pv').innerHTML = B.vanBanDonVi(layDS()[b.dataset.dv]); $('#dlg').showModal(); $('#dlg').dataset.dv = b.dataset.dv; }
+    else if (a === 'in') { $('#in').innerHTML = $('#pv').innerHTML; window.print(); }
+    else if (a === 'dong') $('#dlg').close();
+    else if (a === 'bo') { const o = layDS(); if (confirm(`Bỏ tệp của ${(B.layDonVi(b.dataset.dv) || {}).ten}?`)) { delete o[b.dataset.dv]; ls.set(KEY(), o); ve(); } }
+    else if (a === 'xoahet') { if (confirm(`Xóa toàn bộ tệp đã nạp của kỳ ${B.kyNhan(ky)}? (Tệp gốc trên máy không bị ảnh hưởng)`)) { ls.del(KEY()); ve(); } }
+  });
+  ve();
+})();
+</script>
+</body></html>

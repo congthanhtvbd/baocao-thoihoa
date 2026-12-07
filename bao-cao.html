@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập báo cáo định kỳ</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html">← Trang chính</a>
+  <span id="kyChon" style="display:flex;gap:6px"></span>
+  <span class="sp"></span>
+  <span class="saved" id="saved"></span>
+  <button class="btn" data-act="vidu">Ẩn ví dụ</button>
+  <label class="btn" title="Nạp lại tệp .json đã nộp để sửa">Mở tệp<input type="file" accept=".json" id="moTep" hidden></label>
+  <button class="btn" data-act="xem">Xem / In</button>
+  <button class="btn pri" data-act="nop">Nộp báo cáo</button>
+</header>
+
+<main class="wrap">
+  <section class="hero" id="hero"></section>
+  <div id="info"></div>
+  <div id="thongBao"></div>
+  <form id="form" autocomplete="off" onsubmit="return false"></form>
+  <div class="row"><button class="btn warn" data-act="xoa">Xóa số liệu kỳ này</button><span class="sp"></span><button class="btn pri" data-act="nop">Nộp báo cáo</button></div>
+</main>
+
+<dialog id="dlg">
+  <div class="dh"><b>Xem trước bản in</b><span class="sp"></span><button class="btn pri" data-act="in">In / Lưu PDF</button><button class="btn" data-act="dong">Đóng</button></div>
+  <div class="preview" id="pv"></div>
+</dialog>
+<div id="in"></div>
+
+<script src="assets/cau-hinh.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  const B = BC, { CH, $, $$, esc, ls } = B;
+  const q = new URLSearchParams(location.search);
+  const mau = B.layMau(q.get('mau'));
+  if (!mau) { location.replace('index.html'); return; }
+  let ky = q.get('ky') && B.kyTach(q.get('ky')) ? q.get('ky') : B.kyHienTai(mau.kyLoai);
+  const hs = B.layHoSo();
+  const form = $('#form');
+  const KEY = () => `bc:${mau.id}:${ky}`;
+  document.documentElement.style.setProperty('--acc', mau.mauSac || '#1F4E8C');
+  document.title = mau.ten + ' - Báo cáo định kỳ';
+
+  function veDau() {
+    $('#hero').innerHTML = `<p class="kicker">${esc(mau.kyHieu)} · Hạn gửi: ${esc(mau.han || '-')}</p>
+      <h1>Báo cáo ${esc(mau.ten.charAt(0).toLowerCase() + mau.ten.slice(1))} ${esc(B.kyNhan(ky))}</h1>
+      ${mau.moTa ? `<p class="lead">${esc(mau.moTa)}</p>` : ''}`;
+    const dv = B.layDonVi(hs.donVi);
+    $('#info').innerHTML = dv
+      ? `<div class="info"><dl><div><dt>Đơn vị</dt><dd>${esc(dv.ten)}</dd></div><div><dt>Người lập</dt><dd>${esc(hs.nguoiLap || '-')}</dd></div><div><dt>Người ký</dt><dd>${esc(hs.nguoiKy || '-')}</dd></div></dl><a class="edit" href="index.html#ho-so">Sửa</a></div>`
+      : `<p class="warnbox">Chưa chọn đơn vị báo cáo. <a href="index.html#ho-so">Nhập thông tin đơn vị ở trang chính</a> trước khi nộp.</p>`;
+    history.replaceState(null, '', `?mau=${encodeURIComponent(mau.id)}&ky=${ky}`);
+  }
+
+  function napKy() {
+    const st = ls.get(KEY());
+    B.dienDuLieu(mau, form, st && st.v);
+    $('#thongBao').innerHTML = st && st.nop ? `<p class="okbox">Báo cáo kỳ này đã nộp (tải tệp) lúc ${esc(B.thoiGian(st.nop))}. Nếu sửa số liệu, cần bấm <b>Nộp báo cáo</b> lại và gửi tệp mới.</p>` : '';
+    $$('.f.loi', form).forEach(x => x.classList.remove('loi'));
+    $('#saved').textContent = st ? 'Đã lưu lúc ' + new Date(st.t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : '';
+  }
+
+  B.dungBieuMau(mau, form);
+  B.boChonKy($('#kyChon'), mau.kyLoai, ky, ma => { if (ban) luu(); ky = ma; veDau(); napKy(); });
+  veDau(); napKy();
+
+  /* tự lưu */
+  let tm = null, ban = false;
+  function luu() {
+    clearTimeout(tm); tm = null; ban = false;
+    const cu = ls.get(KEY()) || {};
+    const ok = ls.set(KEY(), { t: Date.now(), v: B.thuThap(mau, form), nop: cu.nop || null, suaSauNop: !!cu.nop });
+    $('#saved').textContent = ok ? 'Đã tự lưu lúc ' + new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) : 'Trình duyệt không cho lưu - hãy bấm Nộp báo cáo để giữ tệp';
+  }
+  const sau = () => { ban = true; clearTimeout(tm); tm = setTimeout(luu, 400); };
+  form.addEventListener('input', e => {
+    if (e.target.tagName === 'TEXTAREA') B.gian(e.target);
+    const w = e.target.closest('.f'); if (w) w.classList.remove('loi');
+    B.capNhatTyLe(mau, form); sau();
+  });
+  form.addEventListener('change', sau);
+  addEventListener('pagehide', () => { if (ban) luu(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && ban) luu(); });
+  addEventListener('resize', () => $$('textarea', form).forEach(B.gian));
+
+  /* ví dụ */
+  const vd = an => { document.body.classList.toggle('an-vd', an); $('[data-act=vidu]').textContent = an ? 'Hiện ví dụ' : 'Ẩn ví dụ'; };
+  vd(!!ls.get('anViDu'));
+
+  function goiHienTai() { return B.dongGoi(mau, ky, B.layHoSo(), B.thuThap(mau, form)); }
+  function xem() { $('#pv').innerHTML = B.vanBanDonVi(goiHienTai()); $('#dlg').showModal(); }
+  function inAn() { $('#in').innerHTML = B.vanBanDonVi(goiHienTai()); window.print(); }
+
+  function nop() {
+    if (ban) luu();
+    const h = B.layHoSo();
+    if (!h.donVi) { alert('Chưa chọn đơn vị báo cáo. Vui lòng nhập thông tin ở trang chính.'); location.href = 'index.html#ho-so'; return; }
+    const du = B.thuThap(mau, form), loi = B.kiemTra(mau, du);
+    $$('.f.loi', form).forEach(x => x.classList.remove('loi'));
+    if (loi.length) {
+      loi.forEach(l => { const w = $(`[data-wrap="${l.id}"]`, form); if (w) w.classList.add('loi'); });
+      $('#thongBao').innerHTML = `<div class="warnbox"><b>Chưa nộp được, cần hoàn thiện ${loi.length} nội dung:</b><ul>${loi.map(l => `<li>${esc(l.msg)}</li>`).join('')}</ul></div>`;
+      const w = $(`[data-wrap="${loi[0].id}"]`, form); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    const goi = B.dongGoi(mau, ky, h, du);
+    B.taiJSON(B.tenTep(goi), goi);
+    const st = ls.get(KEY()) || {}; st.nop = goi.taoLuc; st.suaSauNop = false; st.t = st.t || Date.now(); st.v = du; ls.set(KEY(), st);
+    $('#thongBao').innerHTML = `<p class="okbox">Đã tạo tệp <b>${esc(B.tenTep(goi))}</b> (trong thư mục Tải về). Gửi tệp này cho ${esc(CH.donViDauMoi)} cùng bản báo cáo đã ký.</p>`;
+    scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'them-dong') { B.themDong(mau, b.dataset.b, form); sau(); }
+    else if (a === 'xoa-dong') { const tb = b.closest('tbody'); b.closest('tr').remove(); if (!tb.children.length) B.themDong(mau, tb.closest('table').dataset.bang, form); B.capNhatTyLe(mau, form); sau(); }
+    else if (a === 'vidu') { const an = !document.body.classList.contains('an-vd'); vd(an); ls.set('anViDu', an); }
+    else if (a === 'xem') xem();
+    else if (a === 'in') inAn();
+    else if (a === 'dong') $('#dlg').close();
+    else if (a === 'nop') nop();
+    else if (a === 'xoa') {
+      if (confirm(`Xóa toàn bộ số liệu đã nhập của kỳ ${B.kyNhan(ky)}?`)) { ls.del(KEY()); ban = false; napKy(); }
+    }
+  });
+
+  $('#moTep').addEventListener('change', async e => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    const r = B.xacThuc(await B.docTep(f));
+    if (!r.ok) { alert(r.loi + '. Không có thay đổi nào.'); return; }
+    const g = r.goi, h = B.layHoSo();
+    let msg = `Tệp báo cáo "${g.tenMau}" ${g.kyNhan}\ncủa ${g.tenDonVi}, lập lúc ${B.thoiGian(g.taoLuc)}.`;
+    if (r.canhBao.length) msg += '\n\nLưu ý:\n- ' + r.canhBao.join('\n- ');
+    if (h.donVi && h.donVi !== g.donVi) msg += `\n\nĐơn vị trong tệp khác đơn vị đang chọn trên máy này.`;
+    if (!confirm(msg + '\n\nNạp tệp này, ghi đè số liệu đang có của kỳ đó?')) return;
+    ls.set(`bc:${g.mau}:${g.ky}`, { t: Date.now(), v: g.duLieu, nop: g.taoLuc });
+    location.href = `bao-cao.html?mau=${encodeURIComponent(g.mau)}&ky=${g.ky}`;
+  });
+})();
+</script>
+</body></html>
