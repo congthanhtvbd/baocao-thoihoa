@@ -81,6 +81,54 @@ dialog .df{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;bord
 .msg.err{background:#FDECEA;color:#8A1F14}.msg.ok{background:#E3F4EA;color:#14532D}
 .kv{display:grid;grid-template-columns:180px 1fr;gap:6px 14px;font-size:14px;margin-bottom:14px}.kv dt{color:var(--mute)}.kv dd{margin:0;white-space:pre-line}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14213D;color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;z-index:99;display:none;max-width:90vw}
+
+/* ===== tổng quan sinh động ===== */
+.hero{display:grid;grid-template-columns:260px 1fr;gap:14px;margin-bottom:14px}
+.gauge{background:linear-gradient(160deg,#0E2F6E,#1F56C3);color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.gauge svg{width:170px;height:170px}
+.gauge .lb{font-size:13px;color:#C9D6F2}
+.gauge .sub2{font-size:12px;color:#C9D6F2;text-align:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.tile .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--tb);color:var(--tc)}
+.tile .v{font-size:32px;font-weight:700;line-height:1}
+.tile .l{font-size:13px;color:var(--mute)}
+.tile .mini{height:6px;background:#EEF1F6;border-radius:4px;overflow:hidden}.tile .mini i{display:block;height:100%;background:var(--tc);width:0;transition:width 1s ease}
+.tile .pct{font-size:12px;color:var(--mute)}
+.g3{display:grid;grid-template-columns:1fr 1.5fr;gap:14px}
+.donutw{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donutw svg{width:200px;height:200px;flex:none}
+.donut-seg{transition:stroke-dasharray 1s ease;cursor:pointer}
+.donut-seg:hover{stroke-width:30}
+.dleg{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1;min-width:180px}
+.dleg li{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;font-size:14px}
+.dleg i{width:12px;height:12px;border-radius:3px;background:var(--b)}
+.dleg b{font-variant-numeric:tabular-nums}
+.drow{display:grid;grid-template-columns:minmax(120px,210px) 1fr 54px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.drow:last-child{border-bottom:0}
+.drow:hover{background:#F8FAFC}
+.drow .nm{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.drow .nm::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.drow .nm small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.sbar{display:flex;gap:2px;height:22px}
+.sbar i{display:block;height:100%;transition:flex-grow 1s ease;flex-basis:0;min-width:0}
+.sbar i:first-child{border-radius:5px 0 0 5px}.sbar i:last-child{border-radius:0 5px 5px 0}.sbar i:only-child{border-radius:5px}
+.drow .pc{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.lvrow{display:grid;grid-template-columns:minmax(140px,260px) 1fr 70px;gap:12px;align-items:center;padding:6px 0;font-size:13px}
+.lvrow .nm{line-height:1.25}.lvrow .nm small{display:block;color:var(--mute);font-size:11px}
+.lvbar{position:relative;height:16px;background:#EEF1F6;border-radius:0 5px 5px 0}
+.lvbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:0 5px 5px 0;opacity:.28;transition:width 1s ease;width:0}
+.lvbar>b{position:absolute;left:0;top:0;bottom:0;border-radius:0 5px 5px 0;transition:width 1.2s ease;width:0}
+.lvrow .v{text-align:right;font-variant-numeric:tabular-nums}
+.tl{list-style:none;margin:0;padding:2px 0 0 4px;max-height:440px;overflow:auto}
+.tl li{position:relative;padding:0 0 14px 22px;margin-left:6px;border-left:2px solid #DDE3EC;font-size:13px}
+.tl li:last-child{border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-8px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--c,#123B8A);border:2px solid #fff;box-shadow:0 0 0 2px var(--c,#123B8A)}
+.tl .tm{font-size:11px;color:var(--mute)}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#14213D;color:#fff;font-size:13px;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;max-width:280px}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+details.tbl summary{font-size:13px;color:var(--acc);margin-top:10px}
+@media(max-width:980px){.hero{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr}}
 @media(max-width:860px){.grid2{grid-template-columns:1fr}.frm{grid-template-columns:1fr}.kv{grid-template-columns:1fr}.hide-m{display:none}}
 </style>
 </head>
@@ -103,6 +151,7 @@ dialog .df{display:flex;gap:10px;justify-content:flex-end;padding:12px 18px;bord
   <div class="df" id="dlgFoot"></div>
 </form></dialog>
 <div id="toast"></div>
+<div class="tip" id="tip"></div>
 
 <script>
 /* ===== CẤU HÌNH ===== */
@@ -148,32 +197,78 @@ function ve() {
   veTabs();
   tab === 'tongquan' ? veTongQuan() : vePhong(D.depts.find(d => d.prefix === tab));
 }
+/* màu biểu đồ cho trạng thái (theo thứ tự trong CAU_HINH; đã kiểm tra độ phân biệt) */
+const MAU_TT = ['#94A3B8', '#E0A100', '#2F6FDB', '#2FA866', '#146C43'];
+const mauTT = i => MAU_TT[i] || (D.statuses[i] || {}).color || '#64748B';
 function veTongQuan() {
-  const t = tk(D.records), sts = D.statuses.map(s => ({ ...s, n: D.records.filter(r => String(r[F.TRANGTHAI]).trim() === s.name).length }));
+  const t = tk(D.records), N = t.n || 1;
+  const sts = D.statuses.map((s, i) => ({ ...s, c: mauTT(i), n: D.records.filter(r => String(r[F.TRANGTHAI]).trim() === s.name).length }));
   const lv = {}; D.records.forEach(r => { const k = r[F.PHONG] + '||' + (r[F.LINHVUC] || '(Chưa phân loại)'); (lv[k] = lv[k] || []).push(r); });
+  const lvs = Object.entries(lv).map(([k, rs]) => { const [ph, l] = k.split('||'); return { ph, l, ...tk(rs) }; }).sort((a, b) => b.n - a.n || b.tb - a.tb);
+  const maxLv = Math.max(1, ...lvs.map(x => x.n));
+  /* vòng tiến độ */
+  const R = 70, C = 2 * Math.PI * R;
+  const gauge = `<svg viewBox="0 0 170 170" role="img" aria-label="Tiến độ bình quân ${t.tb}%"><circle cx="85" cy="85" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="14"/>
+    <circle class="anim-ring" cx="85" cy="85" r="${R}" fill="none" stroke="#FFD400" stroke-width="14" stroke-linecap="round" transform="rotate(-90 85 85)" stroke-dasharray="0 ${C}" data-d="${C * t.tb / 100} ${C}" style="transition:stroke-dasharray 1.2s ease"/>
+    <text x="85" y="88" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" class="count" data-to="${t.tb}" data-suf="%">0%</text>
+    <text x="85" y="112" text-anchor="middle" font-size="12" fill="#C9D6F2">tiến độ bình quân</text></svg>`;
+  /* vành khuyên trạng thái */
+  const r2 = 74, C2 = 2 * Math.PI * r2; let acc = 0; const GAP = sts.filter(s => s.n).length > 1 ? 3 : 0;
+  const segs = sts.filter(s => s.n).map(s => { const len = C2 * s.n / N, o = `<circle class="donut-seg" cx="100" cy="100" r="${r2}" fill="none" stroke="${s.c}" stroke-width="26" transform="rotate(-90 100 100)" stroke-dashoffset="${-acc}" stroke-dasharray="0 ${C2}" data-d="${Math.max(0, len - GAP)} ${C2}" data-tip="<b>${esc(s.name)}</b><br>${s.n} CSDL · ${Math.round(s.n / N * 100)}%"/>`; acc += len; return o; }).join('');
+  const donut = `<svg viewBox="0 0 200 200" role="img" aria-label="Phân bố trạng thái">${segs}<text x="100" y="98" text-anchor="middle" font-size="34" font-weight="700" fill="#14213D" class="count" data-to="${t.n}">0</text><text x="100" y="120" text-anchor="middle" font-size="12" fill="#5E6778">cơ sở dữ liệu</text></svg>`;
+  const tile = (ic, l, v, c, bg) => `<div class="tile" style="--tc:${c};--tb:${bg}"><div class="ic">${ic}</div><div class="v count" data-to="${v}">0</div><div class="l">${l}</div><div class="mini"><i data-w="${Math.round(v / N * 100)}"></i></div><div class="pct">${Math.round(v / N * 100)}% tổng số</div></div>`;
   $('#main').innerHTML = `
-  <div class="kpis">
-    <div class="kpi"><div class="l">Tổng số CSDL</div><div class="v">${t.n}</div></div>
-    <div class="kpi"><div class="l">Đã hoàn thành</div><div class="v" style="color:#1D7A4F">${t.xong}</div></div>
-    <div class="kpi"><div class="l">Đang triển khai</div><div class="v" style="color:#1D4ED8">${t.dang}</div></div>
-    <div class="kpi"><div class="l">Chưa triển khai</div><div class="v" style="color:#64748B">${t.chua}</div></div>
-    <div class="kpi"><div class="l">Tiến độ bình quân</div><div class="v">${t.tb}<small>%</small></div><div class="bar"><i style="width:${t.tb}%"></i></div></div>
+  <div class="hero">
+    <div class="gauge">${gauge}<div class="sub2">${t.xong}/${t.n} CSDL đã hoàn thành</div></div>
+    <div class="tiles">
+      ${tile('▦', 'Tổng số CSDL', t.n, '#123B8A', '#E6EDFA')}
+      ${tile('✓', 'Đã hoàn thành', t.xong, '#146C43', '#E3F4EA')}
+      ${tile('↻', 'Đang triển khai', t.dang, '#2F6FDB', '#E6EFFD')}
+      ${tile('○', 'Chưa triển khai', t.chua, '#64748B', '#EEF1F6')}
+    </div>
   </div>
-  <div class="card"><h2>Tình trạng theo trạng thái <small>toàn bộ ${t.n} CSDL</small></h2>
-    <div class="stack">${sts.filter(s => s.n).map(s => `<i title="${esc(s.name)}: ${s.n}" style="width:${s.n / t.n * 100}%;background:${esc(s.color)}"></i>`).join('')}</div>
-    <div class="legend">${sts.map(s => `<span style="--b:${esc(s.color)}">${esc(s.name)}: <b>${s.n}</b></span>`).join('')}</div></div>
-  <div class="card"><h2>Tiến độ theo phòng, đơn vị</h2><div class="depts">
-    ${D.depts.map(d => { const x = tk(theoPhong(d.name)); return `<div class="dept" style="--c:${esc(d.color)}"><div class="t">${esc(d.name)}</div>
-      <div class="r"><b>${x.n}</b><span class="sub">CSDL</span><span class="pc">${x.tb}%</span></div><div class="bar"><i style="width:${x.tb}%"></i></div>
-      <div class="m">Hoàn thành ${x.xong} · Đang triển khai ${x.dang} · Chưa triển khai ${x.chua}</div><a data-tab="${esc(d.prefix)}">Xem cơ sở dữ liệu →</a></div>`; }).join('')}
-  </div></div>
+  <div class="g3">
+    <div class="card"><h2>Phân bố theo trạng thái</h2><div class="donutw">${donut}
+      <ul class="dleg">${sts.map(s => `<li><i style="--b:${s.c}"></i><span>${esc(s.name)}</span><b>${s.n}</b></li>`).join('')}</ul></div></div>
+    <div class="card"><h2>Tiến độ theo phòng, đơn vị <small>số CSDL theo trạng thái · bấm để xem chi tiết</small></h2>
+      ${D.depts.map(d => { const rs = theoPhong(d.name), x = tk(rs);
+        const parts = sts.map(s => ({ s, n: rs.filter(r => String(r[F.TRANGTHAI]).trim() === s.name).length })).filter(p => p.n);
+        return `<div class="drow" style="--c:${esc(d.color)}" data-tab="${esc(d.prefix)}"><div class="nm"><span>${esc(d.name)}<small>${x.n} CSDL · hoàn thành ${x.xong}</small></span></div>
+          <div class="sbar">${parts.length ? parts.map(p => `<i style="background:${p.s.c};flex-grow:0" data-g="${p.n}" data-tip="<b>${esc(d.name)}</b><br>${esc(p.s.name)}: ${p.n} CSDL"></i>`).join('') : '<i style="background:#EEF1F6;flex-grow:1"></i>'}</div>
+          <div class="pc">${x.tb}%</div></div>`; }).join('')}
+      <p class="note">Số % bên phải là tiến độ bình quân của phòng (tính theo bản ghi hoặc tự đánh giá).</p></div>
+  </div>
   <div class="grid2">
-    <div class="card"><h2>Tiến độ theo lĩnh vực</h2><div style="overflow-x:auto"><table><thead><tr><th>Phòng/Đơn vị</th><th>Lĩnh vực</th><th class="r">Số CSDL</th><th class="r">Hoàn thành</th><th style="width:160px">Tiến độ</th></tr></thead><tbody>
-      ${Object.entries(lv).sort((a, b) => a[0].localeCompare(b[0], 'vi')).map(([k, rs]) => { const [ph, l] = k.split('||'), x = tk(rs), c = mauPhong(ph); return `<tr><td style="color:${esc(c)};font-weight:600">${esc(ph)}</td><td>${esc(l)}</td><td class="r">${x.n}</td><td class="r">${x.xong}</td><td>${pbar(x.tb, c)}</td></tr>`; }).join('')}
-    </tbody></table></div></div>
-    <div class="card"><h2>Cập nhật gần đây</h2>${veLogs(D.logs.slice(0, 15))}</div>
+    <div class="card"><h2>Lĩnh vực <small>độ dài = số CSDL · phần đậm = tiến độ</small></h2>
+      ${lvs.map(x => { const c = mauPhong(x.ph); return `<div class="lvrow"><div class="nm">${esc(x.l)}<small>${esc(x.ph)}</small></div>
+        <div class="lvbar" data-tip="<b>${esc(x.l)}</b><br>${esc(x.ph)}<br>${x.n} CSDL · hoàn thành ${x.xong} · tiến độ ${x.tb}%"><i style="background:${esc(c)}" data-w="${x.n / maxLv * 100}"></i><b style="background:${esc(c)}" data-w="${x.n / maxLv * x.tb}"></b></div>
+        <div class="v">${x.n} · ${x.tb}%</div></div>`; }).join('')}
+      <details class="tbl"><summary>Xem dạng bảng</summary><div style="overflow-x:auto"><table><thead><tr><th>Phòng/Đơn vị</th><th>Lĩnh vực</th><th class="r">Số CSDL</th><th class="r">Hoàn thành</th><th class="r">Tiến độ</th></tr></thead><tbody>
+        ${lvs.map(x => `<tr><td>${esc(x.ph)}</td><td>${esc(x.l)}</td><td class="r">${x.n}</td><td class="r">${x.xong}</td><td class="r">${x.tb}%</td></tr>`).join('')}</tbody></table></div></details></div>
+    <div class="card"><h2>Cập nhật gần đây</h2>${D.logs.length ? `<ul class="tl">${D.logs.slice(0, 15).map(l => `<li style="--c:${esc(mauPhong(l[F.PHONG]))}"><div class="tm">${esc(l['Thời gian'])} · ${esc(l['Người cập nhật'] || '')}</div>
+        <b>${esc(l[F.TEN])}</b> <span class="sub">${esc(l[F.MA])}</span><div class="sub">${esc(l['Nội dung cập nhật'] || '')}${l[F.TRANGTHAI] ? ' · ' + esc(l[F.TRANGTHAI]) : ''}${l['Tiến độ (%)'] !== '' && l['Tiến độ (%)'] !== undefined ? ' · ' + esc(l['Tiến độ (%)']) + '%' : ''}</div></li>`).join('')}</ul>` : '<p class="empty">Chưa có cập nhật nào.</p>'}</div>
   </div>`;
+  hieuUng();
 }
+/* hiệu ứng: thanh lớn dần, vòng chạy, số đếm lên */
+function hieuUng() {
+  const giam = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    $$('[data-w]').forEach(e => e.style.width = e.dataset.w + '%');
+    $$('[data-g]').forEach(e => e.style.flexGrow = e.dataset.g);
+    $$('[data-d]').forEach(e => e.setAttribute('stroke-dasharray', e.dataset.d));
+    $$('.count').forEach(e => { const to = +e.dataset.to, suf = e.dataset.suf || ''; if (giam) { e.textContent = to + suf; return; }
+      const t0 = performance.now(); const f = n => { const k = Math.min(1, (n - t0) / 900); e.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + suf; if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+  }));
+}
+/* chú thích khi rê chuột */
+document.addEventListener('mousemove', e => {
+  const tp = $('#tip'), el = e.target.closest('[data-tip]');
+  if (!el) { tp.style.display = 'none'; return; }
+  tp.innerHTML = el.dataset.tip; tp.style.display = 'block';
+  const x = Math.min(innerWidth - tp.offsetWidth - 10, e.clientX + 14), y = e.clientY + 16 + tp.offsetHeight > innerHeight ? e.clientY - tp.offsetHeight - 10 : e.clientY + 16;
+  tp.style.left = x + 'px'; tp.style.top = y + 'px';
+});
 function veLogs(logs) {
   if (!logs.length) return '<p class="empty">Chưa có cập nhật nào.</p>';
   return `<ul class="logs">${logs.map(l => `<li><span class="tm">${esc(l['Thời gian'])}</span><div><span class="ma">${esc(l[F.MA])}</span><b>${esc(l[F.TEN])}</b>
