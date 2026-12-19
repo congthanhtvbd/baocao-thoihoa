@@ -59,3 +59,19 @@ Mỗi lần sửa `cau-hinh.js`, tải tệp mới lên đè tệp cũ; trang t�
 - Không dùng cho số liệu thuộc danh mục bí mật nhà nước hoặc dữ liệu cá nhân của công dân.
 - Số liệu mất nếu dùng cửa sổ ẩn danh, xóa dữ liệu trình duyệt, đổi máy: tệp `.json` đã nộp chính là bản sao lưu (nạp lại bằng nút **Mở tệp**).
 - Tệp CSV mở được bằng Excel; nếu Excel hiển thị số thập phân sai, dùng Data → From Text/CSV, chọn dấu phân cách là dấu phẩy.
+
+## Báo cáo kết quả sử dụng AI công vụ (`ai-congvu/`)
+
+Trang theo mô hình trang báo cáo cấp xã của Sở KH&CN (tiêu chí 7.2.3), áp dụng cho 7 phòng chuyên môn, đơn vị của phường; số liệu ghi trực tiếp vào Google Sheet qua Apps Script (giống `csdl/`).
+
+| Tệp | Nội dung |
+|---|---|
+| `ai-congvu/index.html` | Trang nhập và theo dõi: tiến độ, danh sách đơn vị, nút **Xuất báo cáo thống kê số liệu** (Excel, Word, PDF, CSV) |
+| `ai-congvu/Code.gs` | Mã Apps Script ghi vào Google Sheet (không đăng lên GitHub cũng được) |
+
+**Cài đặt:** làm theo hướng dẫn đầu tệp `Code.gs` (dán ID Sheet → chạy `khoiTao` → Triển khai Ứng dụng web, Bất kỳ ai), sau đó dán URL `.../exec` vào `API_URL` trong `ai-congvu/index.html`. Khi `API_URL` để trống, trang chạy chế độ dùng thử (lưu trên máy).
+
+**Quản trị trên Google Sheet:**
+- `AI_DonVi`: thêm/bớt/sửa tên đơn vị; cột *Mã xác nhận* (tùy chọn) để chỉ đơn vị có mã mới gửi được.
+- `AI_CauHinh`: kỳ báo cáo, hạn gửi, điểm tối đa, người ký; ghi `CÓ` ở `KHOA_NHAP` để khóa tiếp nhận.
+- `AI_BaoCao`: bản mới nhất của từng đơn vị; `AI_LichSu`: mọi lần gửi (phục vụ đối soát).
