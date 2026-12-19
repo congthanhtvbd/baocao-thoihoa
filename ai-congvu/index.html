@@ -103,6 +103,14 @@ dialog::backdrop{background:rgba(16,38,63,.45)}
 .opt .i{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
 .opt b{display:block}.opt span{font-size:13px;color:var(--mut)}
 .x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut);margin-left:auto;line-height:1}
+dialog.qt{max-width:640px}
+.qrow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.qrow .nm{flex:1;font-weight:600;color:#1C3B5A}.qrow .gr{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.qrow.off{opacity:.55}.qrow.off .nm{text-decoration:line-through}
+.btn.sm{padding:6px 10px;font-size:12px}.btn.red{color:var(--no);border-color:var(--noln)}
+.qadd{display:grid;grid-template-columns:1fr 170px auto;gap:8px;align-items:end;margin-top:6px}
+.qadd label{margin:0 0 6px}
+@media (max-width:520px){.qadd{grid-template-columns:1fr}}
 .demo{background:#FFF6DD;border:1px solid #EFD48A;color:#6B5200;border-radius:10px;padding:10px 14px;font-size:13px;margin-top:16px;display:none}
 .load{color:var(--mut);padding:30px;text-align:center}
 @media (max-width:980px){.grid{grid-template-columns:1fr}.kpis,.tong{grid-template-columns:1fr 1fr}h1{font-size:26px}}
@@ -196,6 +204,7 @@ dialog::backdrop{background:rgba(16,38,63,.45)}
     <section class="card" id="danhSach">
       <div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><h3 style="margin-bottom:4px">Danh sách đơn vị báo cáo</h3>
         <div class="hint" style="margin:0 0 14px">Chọn tên đơn vị để xem trạng thái và nhập báo cáo.</div></div>
+        <button class="btn" id="btnQT" type="button">⚙ Quản lý đơn vị</button>
         <button class="btn" id="capNhat" type="button">Cập nhật</button></div>
       <div class="meta" id="meta">Đang tải...</div>
       <label for="tim" style="margin-top:0">Tìm đơn vị</label>
@@ -217,6 +226,25 @@ dialog::backdrop{background:rgba(16,38,63,.45)}
   <button class="opt" type="button" data-x="in"><span class="i" style="background:#B42335">PDF</span><span><b>In / lưu PDF báo cáo tổng hợp</b><span>Mở bản in khổ A4; chọn “Lưu dưới dạng PDF” trong hộp thoại in.</span></span></button>
   <button class="opt" type="button" data-x="csv"><span class="i" style="background:#5E7184">CSV</span><span><b>Dữ liệu thô (.csv)</b><span>Dùng khi cần nhập vào phần mềm khác.</span></span></button>
 </div></dialog>
+<dialog id="dlgQT" class="qt"><div class="dh">Quản lý đơn vị báo cáo<button class="x" type="button" data-close>×</button></div>
+<div class="db">
+  <div id="qtKhoa">
+    <div class="note" style="margin:0 0 12px" id="qtGhiChu">Nhập mật khẩu quản trị để thêm đơn vị mới hoặc ngừng/khôi phục đơn vị. Mật khẩu đặt tại dòng <b>MAT_KHAU_QUAN_TRI</b> của trang tính <b>AI_CauHinh</b> trong Google Sheet “Báo cáo AI công vụ”.</div>
+    <label for="qtMk" style="margin-top:0">Mật khẩu quản trị</label>
+    <div style="display:flex;gap:8px"><input id="qtMk" type="password" autocomplete="off"><button class="btn pri" id="qtMo" type="button">Mở</button></div>
+  </div>
+  <div id="qtNoi" style="display:none">
+    <h4 style="margin:0 0 10px">Thêm đơn vị mới</h4>
+    <div class="qadd">
+      <div><label for="qtTen">Tên phòng chuyên môn, đơn vị</label><input id="qtTen" placeholder="Ví dụ: Ủy ban MTTQ Việt Nam phường"></div>
+      <div><label for="qtNhom">Nhóm</label><select id="qtNhom"><option>Phòng chuyên môn</option><option>Đơn vị</option><option>Khu phố</option><option>Khác</option></select></div>
+      <button class="btn pri" id="qtThem" type="button">+ Thêm</button>
+    </div>
+    <h4 style="margin:20px 0 10px">Danh sách đơn vị</h4>
+    <div id="qtDS"></div>
+    <div class="hint">Đơn vị “ngừng báo cáo” không hiện trên trang và không tính vào tổng hợp; số liệu cũ vẫn giữ trong Sheet, có thể khôi phục.</div>
+  </div>
+</div></dialog>
 <div id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -237,13 +265,13 @@ function toast(t, err) { const e = $('#toast'); e.textContent = t; e.className =
 
 /* ---------- API (hoặc giả lập khi dùng thử) ---------- */
 const DV_MAU = [
-  ['VP', 'Văn phòng HĐND và UBND phường', 'Phòng chuyên môn'], ['KTHTDT', 'Phòng Kinh tế, Hạ tầng và Đô thị', 'Phòng chuyên môn'],
-  ['VHXH', 'Phòng Văn hóa - Xã hội', 'Phòng chuyên môn'], ['TTPVHCC', 'Trung tâm Phục vụ hành chính công phường', 'Đơn vị'],
-  ['TTCUDVC', 'Trung tâm Cung ứng dịch vụ công phường', 'Đơn vị'], ['TYT', 'Trạm Y tế phường', 'Đơn vị'], ['CA', 'Công an phường', 'Đơn vị']];
+  ['VP', 'Văn phòng HĐND và UBND phường', 'Phòng chuyên môn'], ['VHXH', 'Phòng Văn hóa - Xã hội', 'Phòng chuyên môn'],
+  ['KTHTDT', 'Phòng Kinh tế, Hạ tầng và Đô thị', 'Phòng chuyên môn'], ['TTPVHCC', 'Trung tâm Phục vụ hành chính công phường', 'Đơn vị']];
+const demoDV = () => ls.get('demoDV') || DV_MAU.map(([ma, ten, nhom]) => ({ ma, ten, nhom, canMa: false, suDung: true }));
 function demoData() {
   const n = new Date(), p = x => String(x).padStart(2, '0');
-  return { cauHinh: { TIEU_DE: 'Báo cáo kết quả sử dụng AI công vụ', KY_BAO_CAO: 'Năm 2026', HAN_GUI: '17:00 · 25/12/2026', CAN_CU: 'Tiêu chí 7.2.3 - Bộ chỉ số cải cách hành chính năm 2026', DIEM_TOI_DA: '1', DON_VI_DAU_MOI: 'Phòng Văn hóa - Xã hội', NGUOI_KY: '', CHUC_VU_KY: 'KT. CHỦ TỊCH\nPHÓ CHỦ TỊCH' },
-    donVi: DV_MAU.map(([ma, ten, nhom]) => ({ ma, ten, nhom, canMa: false })), baoCao: ls.get('demo') || [],
+  return { cauHinh: { TIEU_DE: 'Báo cáo kết quả sử dụng AI công vụ', KY_BAO_CAO: 'Năm 2026', HAN_GUI: '17:00 · 25/12/2026', CAN_CU: 'Tiêu chí 7.2.3 - Bộ chỉ số cải cách hành chính năm 2026', DIEM_TOI_DA: '1', CO_QUAN_TRI: true, DON_VI_DAU_MOI: 'Phòng Văn hóa - Xã hội', NGUOI_KY: '', CHUC_VU_KY: 'KT. CHỦ TỊCH\nPHÓ CHỦ TỊCH' },
+    donVi: demoDV().filter(d => d.suDung), baoCao: ls.get('demo') || [],
     capNhat: `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())} ${p(n.getDate())}/${p(n.getMonth() + 1)}/${n.getFullYear()}` };
 }
 async function api(body) {
@@ -253,6 +281,10 @@ async function api(body) {
       const r = { ma: body.ma, a: +body.a, capTK: +body.capTK, b: +body.b, nenTang: body.nenTang, ghiChu: body.ghiChu, nguoiBC: body.nguoiBC, dienThoai: body.dienThoai, thoiDiem: d.capNhat, soLan: i >= 0 ? bc[i].soLan + 1 : 1 };
       if (i >= 0) bc[i] = r; else bc.push(r); ls.set('demo', bc);
     }
+    if (body.action === 'kiemTraQT') return { ok: true, donVi: demoDV() };
+    if (body.action === 'themDonVi') { const ds = demoDV(), t = ds.find(d => d.ten.toLowerCase() === body.ten.trim().toLowerCase());
+      if (t && t.suDung) throw new Error('Đơn vị này đã có trong danh sách.'); if (t) t.suDung = true; else ds.push({ ma: 'DV' + Date.now(), ten: body.ten.trim(), nhom: body.nhom, canMa: false, suDung: true }); ls.set('demoDV', ds); }
+    if (body.action === 'doiTrangThai') { const ds = demoDV(); ds.find(d => d.ma === body.ma).suDung = body.suDung; ls.set('demoDV', ds); }
     return demoData();
   }
   const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
@@ -351,6 +383,35 @@ $('#gui').addEventListener('click', async () => {
   } catch (err) { toast('Không gửi được: ' + err.message, true); veTrangThai(); }
 });
 
+/* ---------- quản lý đơn vị ---------- */
+let qtMk = '', qtDS = [];
+function veQT() {
+  $('#qtDS').innerHTML = qtDS.map(d => `<div class="qrow${d.suDung ? '' : ' off'}"><span class="nm">${esc(d.ten)}<span class="gr">${esc(d.nhom)} · mã ${esc(d.ma)}${d.suDung ? '' : ' · đã ngừng báo cáo'}</span></span>
+    ${d.suDung ? `<button class="btn sm red" type="button" data-tt="0" data-ma="${esc(d.ma)}">Ngừng báo cáo</button>` : `<button class="btn sm" type="button" data-tt="1" data-ma="${esc(d.ma)}">Khôi phục</button>`}</div>`).join('');
+}
+async function moQT() {
+  try { const r = await api({ action: 'kiemTraQT', mk: $('#qtMk').value }); qtMk = $('#qtMk').value; qtDS = r.donVi; $('#qtKhoa').style.display = 'none'; $('#qtNoi').style.display = ''; veQT(); $('#qtTen').focus(); }
+  catch (err) { toast(err.message, true); }
+}
+$('#btnQT').addEventListener('click', () => { $('#dlgQT').showModal(); if (DEMO) moQT(); else if (qtMk) moQT(); else { $('#qtKhoa').style.display = ''; $('#qtNoi').style.display = 'none'; $('#qtMk').focus(); } });
+$('#dlgQT').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === e.currentTarget) $('#dlgQT').close(); });
+$('#qtMo').addEventListener('click', moQT);
+$('#qtMk').addEventListener('keydown', e => { if (e.key === 'Enter') moQT(); });
+async function capNhatQT(body, thongBao) {
+  try { D = await api(Object.assign({ mk: qtMk }, body)); ve(); const r = await api({ action: 'kiemTraQT', mk: qtMk }); qtDS = r.donVi; veQT(); toast(thongBao); return true; }
+  catch (err) { toast(err.message, true); return false; }
+}
+$('#qtThem').addEventListener('click', async () => {
+  const ten = $('#qtTen').value.trim(); if (ten.length < 3) { toast('Nhập tên đơn vị.', true); return; }
+  const b = $('#qtThem'); b.disabled = true;
+  if (await capNhatQT({ action: 'themDonVi', ten, nhom: $('#qtNhom').value }, `Đã thêm ${ten}.`)) $('#qtTen').value = '';
+  b.disabled = false;
+});
+$('#qtTen').addEventListener('keydown', e => { if (e.key === 'Enter') $('#qtThem').click(); });
+$('#qtDS').addEventListener('click', e => { const b = e.target.closest('[data-tt]'); if (!b) return; const d = qtDS.find(x => x.ma === b.dataset.ma), on = b.dataset.tt === '1';
+  if (!on && !confirm(`Ngừng báo cáo đối với ${d.ten}?\nĐơn vị sẽ không còn trên trang; số liệu cũ vẫn lưu trong Sheet.`)) return;
+  b.disabled = true; capNhatQT({ action: 'doiTrangThai', ma: d.ma, suDung: on }, `${on ? 'Đã khôi phục' : 'Đã ngừng báo cáo'}: ${d.ten}.`); });
+
 /* ---------- xuất báo cáo thống kê ---------- */
 $('#btnXuat').addEventListener('click', () => { if (!D) return; const t = tongHop(); $('#dlgMeta').textContent = `Số liệu tại thời điểm ${D.capNhat}: ${t.da}/${t.tong} đơn vị đã báo cáo.`; $('#dlg').showModal(); });
 $('#dlg').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === e.currentTarget) $('#dlg').close(); const o = e.target.closest('[data-x]'); if (o) { $('#dlg').close(); ({ xlsx: xuatXlsx, doc: xuatDoc, in: xuatIn, csv: xuatCsv })[o.dataset.x](); } });
@@ -444,6 +505,6 @@ async function tai(bao) {
 }
 if (DEMO) $('#demo').style.display = 'block';
 tai().then(() => { if ($('#dv').value) { napForm($('#dv').value); veTrangThai(); } });
-if (!DEMO) setInterval(() => { if (!document.hidden && !$('#dlg').open) tai(); }, 60000);
+if (!DEMO) setInterval(() => { if (!document.hidden && !$('#dlg').open && !$('#dlgQT').open) tai(); }, 60000);
 </script>
 </body></html>
