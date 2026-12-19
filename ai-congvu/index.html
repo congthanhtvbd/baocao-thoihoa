@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI công vụ 2026 | UBND phường Thới Hòa</title>
+<style>
+:root{--navy:#10263F;--navy2:#163657;--teal:#1C9C95;--bg:#EEF2F6;--card:#fff;--line:#DCE3EA;--txt:#13283D;--mut:#5E7184;
+--ok:#16784B;--okbg:#E9F6EE;--okln:#BFE3CC;--no:#B42335;--nobg:#FDEDEF;--noln:#F4C3CA;--inf:#1E5C96;--infbg:#EAF2FB;--infln:#C9DCF0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px}
+a{color:var(--inf)}
+.top{background:var(--navy);color:#fff;border-bottom:4px solid var(--teal)}
+.top .in{max-width:1320px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border:1.5px solid rgba(255,255,255,.4);border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:17px;background:rgba(255,255,255,.06)}
+.top small{display:block;font-size:12px;letter-spacing:.06em;opacity:.8;text-transform:uppercase}
+.top b{font-size:17px}
+.sp{flex:1}
+.pill{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:#fff;text-decoration:none}
+.pill:hover{background:rgba(255,255,255,.1)}
+.wrap{max-width:1320px;margin:0 auto;padding:26px 24px 40px}
+.hd{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{margin:0;font-size:34px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin-top:6px;font-size:14px}
+.han{background:#E2EAF2;border-radius:10px;padding:12px 16px;font-size:14px;color:#2B4157;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.prog{margin-top:22px}
+.prog .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.prog h2{margin:0;font-size:18px;font-weight:600}
+.btn{font:inherit;font-size:14px;font-weight:600;border:1px solid #9BB4CC;color:var(--inf);background:#fff;border-radius:9px;padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{background:#F3F7FB}
+.btn.pri{background:var(--inf);border-color:var(--inf);color:#fff}
+.btn.pri:hover{background:#174C7E}
+.btn.exp{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.exp:hover{background:#178580}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:18px 20px;background:#F7F9FB;min-height:118px}
+.kpi .l{font-size:14px;font-weight:600;color:#33475B}
+.kpi .v{font-size:38px;font-weight:800;margin-top:8px;line-height:1.1}
+.kpi a{font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline}
+.kpi.ok{background:var(--okbg);border-color:var(--okln)} .kpi.ok .l,.kpi.ok .v,.kpi.ok a{color:var(--ok)}
+.kpi.no{background:var(--nobg);border-color:var(--noln)} .kpi.no .l,.kpi.no .v,.kpi.no a{color:var(--no)}
+.kpi.inf{background:var(--infbg);border-color:var(--infln)} .kpi.inf .l,.kpi.inf .v{color:var(--inf)}
+.bar{height:7px;border-radius:9px;background:#D5E2EF;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;background:var(--inf);border-radius:9px;transition:width .4s}
+.tong{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.tong div{border-top:1px dashed var(--line);padding-top:12px;font-size:13px;color:var(--mut)}
+.tong b{display:block;font-size:22px;color:var(--txt);margin-top:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;align-items:start}
+h3{margin:0 0 16px;font-size:20px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 7px}
+label .req{color:var(--no)}
+input,select,textarea{width:100%;font:inherit;font-size:15px;border:1px solid #C5D2DE;border-radius:9px;padding:12px 13px;background:#fff;color:var(--txt)}
+input:focus,select:focus,textarea:focus{outline:2px solid #9CC3EA;border-color:var(--inf)}
+select{font-weight:600}
+textarea{min-height:66px;resize:vertical}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-top:10px;font-weight:400}
+.chk input{width:16px;height:16px}
+.st{display:flex;gap:14px;align-items:center;border:1px solid var(--infln);border-left:5px solid var(--inf);background:var(--infbg);border-radius:10px;padding:16px 18px;margin-top:16px}
+.st .ic{width:40px;height:40px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:800;flex:none;color:var(--inf)}
+.st small{display:block;font-size:12px;color:var(--mut)}
+.st b{display:block;font-size:22px;color:var(--inf);margin:2px 0}
+.st.ok{border-color:var(--okln);border-left-color:var(--ok);background:var(--okbg)} .st.ok b,.st.ok .ic{color:var(--ok)}
+.st.no{border-color:var(--noln);border-left-color:var(--no);background:var(--nobg)} .st.no b,.st.no .ic{color:var(--no)}
+.note{border-left:4px solid var(--inf);background:#EEF4FA;padding:10px 12px;font-size:13px;border-radius:6px;margin-top:14px}
+h4{font-size:17px;margin:22px 0 0}
+.res{background:var(--navy2);color:#fff;border-radius:12px;padding:16px 18px;margin-top:16px}
+.res .h{display:flex;justify-content:space-between;font-weight:700}
+.res .h small{font-weight:400;opacity:.8;font-size:11px}
+.res .c{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px}
+.res .c div{padding:0 12px;border-left:1px solid rgba(255,255,255,.2);font-size:12px;opacity:.95}
+.res .c div:first-child{border-left:0;padding-left:0}
+.res .c b{display:block;font-size:24px;margin-top:8px}
+.res .bar{background:rgba(255,255,255,.18)} .res .bar i{background:#5FD0C9}
+.res .m{font-size:12px;margin-top:10px;font-weight:600}
+.res .m.err{color:#FFB4BE}
+.acts{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:16px}
+.acts .btn{justify-content:center;padding:13px}
+details{margin-top:14px;font-size:13px}summary{cursor:pointer;color:var(--inf);font-weight:600}
+details div{color:var(--mut);line-height:1.6;margin-top:6px}
+.meta{font-size:12px;color:var(--mut);margin:-6px 0 12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#EEF2F6;border-radius:10px;padding:4px;margin-top:14px}
+.tabs button{font:inherit;font-size:14px;border:0;background:none;padding:10px;border-radius:8px;cursor:pointer;color:#33475B}
+.tabs button.on{background:#fff;color:var(--inf);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cnt{font-size:12px;color:var(--mut);margin:12px 0 8px}
+table.ds{width:100%;border-collapse:collapse;font-size:14px}
+.tw{border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:560px}
+.ds th{background:#EEF3F8;text-align:left;font-size:12px;color:#33475B;padding:10px;position:sticky;top:0}
+.ds td{padding:11px 10px;border-top:1px solid #EDF1F5;vertical-align:middle}
+.ds tr.r{cursor:pointer}.ds tr.r:hover td{background:#F6F9FC}.ds tr.sel td{background:#EAF2FB}
+.ds td.n{width:36px;color:var(--mut)} .ds td.c,.ds th.c{text-align:center}
+.ds .nm{font-weight:600;color:#1C3B5A}.ds .gr{display:block;font-size:11px;color:var(--mut);font-weight:400}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)} .tag.no{background:var(--nobg);color:var(--no)}
+.foot{text-align:center;font-size:12px;color:var(--mut);margin-top:30px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#13283D;color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;display:none;z-index:9;max-width:92vw}
+#toast.err{background:var(--no)}
+dialog{border:0;border-radius:14px;padding:0;max-width:560px;width:94vw;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(16,38,63,.45)}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);font-weight:700;font-size:17px;display:flex}
+.db{padding:16px 22px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:14px;margin-bottom:10px;cursor:pointer;width:100%;background:#fff;font:inherit;text-align:left;color:var(--txt)}
+.opt:hover{border-color:var(--inf);background:#F6FAFE}
+.opt .i{width:42px;height:42px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff;flex:none}
+.opt b{display:block}.opt span{font-size:13px;color:var(--mut)}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut);margin-left:auto;line-height:1}
+.demo{background:#FFF6DD;border:1px solid #EFD48A;color:#6B5200;border-radius:10px;padding:10px 14px;font-size:13px;margin-top:16px;display:none}
+.load{color:var(--mut);padding:30px;text-align:center}
+@media (max-width:980px){.grid{grid-template-columns:1fr}.kpis,.tong{grid-template-columns:1fr 1fr}h1{font-size:26px}}
+@media (max-width:520px){.two,.acts{grid-template-columns:1fr}.kpi .v{font-size:30px}.res .c{grid-template-columns:1fr;gap:10px}.res .c div{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">AI</div>
+  <div><small>Ủy ban nhân dân phường Thới Hòa</small><b>AI công vụ · Cải cách hành chính 2026</b></div>
+  <span class="sp"></span>
+  <a class="pill" href="../">Hệ thống báo cáo</a>
+  <span class="pill" id="canCuPill">Tiêu chí 7.2.3</span>
+</div></header>
+
+<main class="wrap">
+  <div class="hd">
+    <div style="flex:1;min-width:260px">
+      <h1 id="tieuDe">Báo cáo kết quả sử dụng AI công vụ</h1>
+      <div class="sub" id="phuDe">Các phòng chuyên môn, đơn vị thuộc UBND phường Thới Hòa</div>
+    </div>
+    <div class="han">Hạn gửi: <b id="hanGui">—</b></div>
+  </div>
+  <div class="demo" id="demo">Đang chạy <b>chế độ dùng thử</b>: số liệu chỉ lưu trên máy này. Dán địa chỉ Ứng dụng web Apps Script vào <code>API_URL</code> để ghi vào Google Sheet.</div>
+
+  <section class="card prog">
+    <div class="t">
+      <h2>Tiến độ báo cáo toàn phường</h2><span class="sp"></span>
+      <button class="btn exp" id="btnXuat" type="button">⬇ Xuất báo cáo thống kê số liệu</button>
+      <a class="btn" href="#danhSach">Xem danh sách đơn vị ↓</a>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Đơn vị báo cáo</div><div class="v" id="kTong">—</div></div>
+      <div class="kpi ok"><div class="l">Đã báo cáo</div><div class="v" id="kDa">—</div><a data-loc="da">Xem danh sách</a></div>
+      <div class="kpi no"><div class="l">Chưa báo cáo</div><div class="v" id="kChua">—</div><a data-loc="chua">Xem danh sách</a></div>
+      <div class="kpi inf"><div class="l">Tỷ lệ tiếp nhận</div><div class="v" id="kTyLe">—</div><div class="bar"><i id="kBar" style="width:0"></i></div></div>
+    </div>
+    <div class="tong">
+      <div>Tổng số CBCC (a)<b id="tA">—</b></div>
+      <div>Số được cấp tài khoản<b id="tCap">—</b></div>
+      <div>Số sử dụng đủ điều kiện (b)<b id="tB">—</b></div>
+      <div>Tỷ lệ đạt toàn phường (b/a)<b id="tTyLe">—</b></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h3>Báo cáo của đơn vị</h3>
+      <label for="dv">Chọn tên đơn vị <span class="req">*</span></label>
+      <select id="dv"><option value="">— Chọn tên đơn vị —</option></select>
+      <label class="chk"><input type="checkbox" id="nho"> Ghi nhớ đơn vị trên thiết bị này</label>
+      <div class="st" id="st"><div class="ic">i</div><div><small>Trạng thái tiếp nhận</small><b>Chọn đơn vị để kiểm tra</b><small>Chọn tên ở ô trên hoặc tại danh sách bên cạnh.</small></div></div>
+
+      <h4>Nhập số liệu báo cáo</h4>
+      <label for="a">Tổng số cán bộ, công chức, viên chức của đơn vị (a) <span class="req">*</span></label>
+      <input id="a" inputmode="numeric" placeholder="Ví dụ: 25">
+      <div class="hint">Tổng số CBCCVC thuộc phạm vi đánh giá tại đơn vị.</div>
+      <div class="two">
+        <div><label for="cap">Số người được cấp tài khoản <span class="req">*</span></label><input id="cap" inputmode="numeric" placeholder="Ví dụ: 24"><div class="hint">Thống kê theo người; không tính trùng.</div></div>
+        <div><label for="b">Số người sử dụng đủ điều kiện (b) <span class="req">*</span></label><input id="b" inputmode="numeric" placeholder="Ví dụ: 22"><div class="hint">Đủ đồng thời điều kiện tài khoản, đào tạo và sử dụng thực tế đạt ngưỡng đánh giá.</div></div>
+      </div>
+      <div class="note">Một CBCC sử dụng nhiều nền tảng chỉ tính một lần. Số đủ điều kiện không vượt số được cấp; số được cấp không vượt tổng CBCC.</div>
+      <label for="nenTang">Nền tảng AI đang sử dụng</label>
+      <input id="nenTang" placeholder="Ví dụ: Trợ lý ảo công vụ TP.HCM, ChatGPT, Gemini...">
+      <div class="two">
+        <div><label for="nguoi">Người báo cáo <span class="req">*</span></label><input id="nguoi" autocomplete="name"></div>
+        <div><label for="dt">Điện thoại liên hệ</label><input id="dt" inputmode="tel"></div>
+      </div>
+      <label for="ghiChu">Ghi chú, khó khăn, đề xuất</label>
+      <textarea id="ghiChu"></textarea>
+      <div id="pinWrap" style="display:none"><label for="pin">Mã xác nhận của đơn vị <span class="req">*</span></label><input id="pin" type="password" autocomplete="off"><div class="hint">Do đơn vị đầu mối cấp cho từng đơn vị.</div></div>
+
+      <div class="res">
+        <div class="h">Kết quả dự kiến từ số liệu đang nhập <small id="resCC">Tiêu chí 7.2.3</small></div>
+        <div class="c">
+          <div>Tỷ lệ đạt<b id="rTyLe">—</b></div>
+          <div>Điểm dự kiến<b id="rDiem">— / 1,00</b></div>
+          <div>CBCC chưa đáp ứng đủ điều kiện<b id="rChua">—</b></div>
+        </div>
+        <div class="bar"><i id="rBar" style="width:0"></i></div>
+        <div class="m" id="rMsg">Nhập đủ ba số liệu hợp lệ (b ≤ đã cấp ≤ a).</div>
+      </div>
+      <div class="acts">
+        <button class="btn pri" id="gui" type="button" disabled>Gửi báo cáo</button>
+        <button class="btn" id="xoa" type="button">Xóa số liệu đang nhập</button>
+      </div>
+      <div class="hint">Đơn vị chịu trách nhiệm về số liệu cung cấp. Khi gửi điều chỉnh, hệ thống sử dụng bản gửi mới nhất.</div>
+      <details><summary>Căn cứ tính điểm</summary><div id="canCuTxt"></div></details>
+    </section>
+
+    <section class="card" id="danhSach">
+      <div style="display:flex;align-items:flex-start;gap:10px"><div style="flex:1"><h3 style="margin-bottom:4px">Danh sách đơn vị báo cáo</h3>
+        <div class="hint" style="margin:0 0 14px">Chọn tên đơn vị để xem trạng thái và nhập báo cáo.</div></div>
+        <button class="btn" id="capNhat" type="button">Cập nhật</button></div>
+      <div class="meta" id="meta">Đang tải...</div>
+      <label for="tim" style="margin-top:0">Tìm đơn vị</label>
+      <input id="tim" placeholder="Nhập tên phòng, đơn vị...">
+      <div class="tabs" id="tabs"><button data-l="" class="on">Tất cả</button><button data-l="da">Đã báo cáo</button><button data-l="chua">Chưa báo cáo</button></div>
+      <div class="cnt" id="cnt"></div>
+      <div class="tw"><table class="ds"><thead><tr><th>STT</th><th>Tên đơn vị</th><th class="c">Trạng thái</th><th class="c">Tỷ lệ đạt</th><th class="c">Điểm<br>(dự kiến)</th></tr></thead><tbody id="tb"><tr><td colspan="5" class="load">Đang tải dữ liệu từ Google Sheet...</td></tr></tbody></table></div>
+      <div class="hint" style="margin-top:12px">Điểm dự kiến = b / a × điểm tối đa; tính từ báo cáo mới nhất của đơn vị. Đây không phải điểm chính thức.</div>
+    </section>
+  </div>
+  <div class="foot">UBND phường Thới Hòa · Báo cáo AI công vụ · Dữ liệu phục vụ quản lý và đối soát nội bộ</div>
+</main>
+
+<dialog id="dlg"><div class="dh">Xuất báo cáo thống kê số liệu<button class="x" type="button" data-close>×</button></div>
+<div class="db">
+  <div class="meta" id="dlgMeta" style="margin:0 0 12px"></div>
+  <button class="opt" type="button" data-x="xlsx"><span class="i" style="background:#1D7A45">XLSX</span><span><b>Bảng thống kê Excel (.xlsx)</b><span>Số liệu từng đơn vị, dòng tổng cộng toàn phường, danh sách đơn vị chưa báo cáo.</span></span></button>
+  <button class="opt" type="button" data-x="doc"><span class="i" style="background:#2B5797">DOC</span><span><b>Dự thảo báo cáo tổng hợp (Word)</b><span>Văn bản theo thể thức Nghị định 30/2020/NĐ-CP, kèm bảng số liệu, mở và chỉnh sửa bằng Word.</span></span></button>
+  <button class="opt" type="button" data-x="in"><span class="i" style="background:#B42335">PDF</span><span><b>In / lưu PDF báo cáo tổng hợp</b><span>Mở bản in khổ A4; chọn “Lưu dưới dạng PDF” trong hộp thoại in.</span></span></button>
+  <button class="opt" type="button" data-x="csv"><span class="i" style="background:#5E7184">CSV</span><span><b>Dữ liệu thô (.csv)</b><span>Dùng khi cần nhập vào phần mềm khác.</span></span></button>
+</div></dialog>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* ===== CẤU HÌNH ===== */
+const API_URL = 'https://script.google.com/macros/s/AKfycbwahnY0IhQ0vPLSwVkbJUGwa6G8SxZfbYjqBHt3vblbIv43MSFQ2_YqlONfysjeoHLV/exec'; // dán URL Ứng dụng web Apps Script (.../exec). Để trống = chế độ dùng thử
+const LS = 'ai-congvu-thoihoa.';
+/* ===================== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = (n, d = 0) => Number(n).toLocaleString('vi-VN', { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (t, m) => m > 0 ? t / m * 100 : 0;
+const ls = { get(k) { try { return JSON.parse(localStorage.getItem(LS + k) || 'null'); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem(LS + k); } catch (e) {} } };
+const DEMO = !API_URL || new URLSearchParams(location.search).has('demo');
+let D = null, loc = '', q = '', chon = ls.get('dv') || '';
+
+function toast(t, err) { const e = $('#toast'); e.textContent = t; e.className = err ? 'err' : ''; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 4200); }
+
+/* ---------- API (hoặc giả lập khi dùng thử) ---------- */
+const DV_MAU = [
+  ['VP', 'Văn phòng HĐND và UBND phường', 'Phòng chuyên môn'], ['KTHTDT', 'Phòng Kinh tế, Hạ tầng và Đô thị', 'Phòng chuyên môn'],
+  ['VHXH', 'Phòng Văn hóa - Xã hội', 'Phòng chuyên môn'], ['TTPVHCC', 'Trung tâm Phục vụ hành chính công phường', 'Đơn vị'],
+  ['TTCUDVC', 'Trung tâm Cung ứng dịch vụ công phường', 'Đơn vị'], ['TYT', 'Trạm Y tế phường', 'Đơn vị'], ['CA', 'Công an phường', 'Đơn vị']];
+function demoData() {
+  const n = new Date(), p = x => String(x).padStart(2, '0');
+  return { cauHinh: { TIEU_DE: 'Báo cáo kết quả sử dụng AI công vụ', KY_BAO_CAO: 'Năm 2026', HAN_GUI: '17:00 · 25/12/2026', CAN_CU: 'Tiêu chí 7.2.3 - Bộ chỉ số cải cách hành chính năm 2026', DIEM_TOI_DA: '1', DON_VI_DAU_MOI: 'Phòng Văn hóa - Xã hội', NGUOI_KY: '', CHUC_VU_KY: 'KT. CHỦ TỊCH\nPHÓ CHỦ TỊCH' },
+    donVi: DV_MAU.map(([ma, ten, nhom]) => ({ ma, ten, nhom, canMa: false })), baoCao: ls.get('demo') || [],
+    capNhat: `${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())} ${p(n.getDate())}/${p(n.getMonth() + 1)}/${n.getFullYear()}` };
+}
+async function api(body) {
+  if (DEMO) {
+    if (body.action === 'submit') {
+      const bc = ls.get('demo') || [], i = bc.findIndex(x => x.ma === body.ma), d = demoData();
+      const r = { ma: body.ma, a: +body.a, capTK: +body.capTK, b: +body.b, nenTang: body.nenTang, ghiChu: body.ghiChu, nguoiBC: body.nguoiBC, dienThoai: body.dienThoai, thoiDiem: d.capNhat, soLan: i >= 0 ? bc[i].soLan + 1 : 1 };
+      if (i >= 0) bc[i] = r; else bc.push(r); ls.set('demo', bc);
+    }
+    return demoData();
+  }
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error('Máy chủ Google trả lỗi ' + r.status);
+  const j = await r.json(); if (!j.ok) throw new Error(j.error || 'Lỗi không xác định'); return j.data;
+}
+
+/* ---------- tính toán ---------- */
+const diemMax = () => Number(D.cauHinh.DIEM_TOI_DA) || 1;
+const bcOf = ma => D.baoCao.find(x => x.ma === ma);
+function tongHop() {
+  const da = D.donVi.filter(d => bcOf(d.ma)), t = { tong: D.donVi.length, da: da.length, a: 0, cap: 0, b: 0 };
+  da.forEach(d => { const r = bcOf(d.ma); t.a += r.a; t.cap += r.capTK; t.b += r.b; });
+  t.chua = t.tong - t.da; t.tiepNhan = pct(t.da, t.tong); t.tyLe = pct(t.b, t.a); t.diem = t.a ? t.b / t.a * diemMax() : 0;
+  return t;
+}
+
+/* ---------- vẽ ---------- */
+function ve() {
+  const c = D.cauHinh, t = tongHop();
+  $('#tieuDe').textContent = c.TIEU_DE || 'Báo cáo kết quả sử dụng AI công vụ';
+  $('#phuDe').textContent = `${t.tong} phòng chuyên môn, đơn vị thuộc UBND phường Thới Hòa · ${c.KY_BAO_CAO || ''}`;
+  $('#hanGui').textContent = c.HAN_GUI || '—';
+  const cc = (c.CAN_CU || '').split(' - ')[0] || 'Tiêu chí'; $('#canCuPill').textContent = cc; $('#resCC').textContent = cc;
+  $('#canCuTxt').innerHTML = `Căn cứ: ${esc(c.CAN_CU)}.<br>Tỷ lệ đạt = b / a × 100%. Điểm dự kiến = b / a × ${fmt(diemMax(), 2)} điểm (tối đa ${fmt(diemMax(), 2)}).<br>Tỷ lệ toàn phường tính lại từ tổng b / tổng a của các đơn vị đã báo cáo, không lấy trung bình cộng tỷ lệ.<br>Đơn vị đầu mối: ${esc(c.DON_VI_DAU_MOI)}.`;
+  $('#kTong').textContent = t.tong; $('#kDa').textContent = t.da; $('#kChua').textContent = t.chua;
+  $('#kTyLe').textContent = fmt(t.tiepNhan, 2) + '%'; $('#kBar').style.width = t.tiepNhan + '%';
+  $('#tA').textContent = fmt(t.a); $('#tCap').textContent = fmt(t.cap); $('#tB').textContent = fmt(t.b);
+  $('#tTyLe').textContent = t.a ? fmt(t.tyLe, 2) + '%' : '—';
+  $('#meta').textContent = `Cập nhật: ${D.capNhat}${DEMO ? ' · Dùng thử' : ' · Tự làm mới sau 60 giây.'}`;
+  const sel = $('#dv'), cur = sel.value || chon;
+  sel.innerHTML = '<option value="">— Chọn tên đơn vị —</option>' + D.donVi.map(d => `<option value="${esc(d.ma)}">${esc(d.ten)}</option>`).join('');
+  sel.value = D.donVi.some(d => d.ma === cur) ? cur : '';
+  veDS(); veTrangThai();
+}
+function veDS() {
+  const kq = D.donVi.map((d, i) => ({ d, i, r: bcOf(d.ma) })).filter(x => (!loc || (loc === 'da') === !!x.r) && (!q || x.d.ten.toLowerCase().includes(q)));
+  $('#cnt').textContent = `${kq.length} / ${D.donVi.length} đơn vị`;
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.l === loc));
+  $('#tb').innerHTML = kq.length ? kq.map(({ d, i, r }) => `<tr class="r${d.ma === $('#dv').value ? ' sel' : ''}" data-ma="${esc(d.ma)}"><td class="n">${i + 1}</td><td><span class="nm">${esc(d.ten)}</span><span class="gr">${esc(d.nhom)}</span></td>
+    <td class="c">${r ? `<span class="tag ok">• Đã báo cáo</span>` : `<span class="tag no">• Chưa báo cáo</span>`}</td>
+    <td class="c">${r ? fmt(pct(r.b, r.a), 2) + '%' : '—'}</td><td class="c">${r ? fmt(r.b / r.a * diemMax(), 2) : '—'}</td></tr>`).join('')
+    : '<tr><td colspan="5" class="load">Không có đơn vị phù hợp.</td></tr>';
+}
+function veTrangThai() {
+  const ma = $('#dv').value, d = D.donVi.find(x => x.ma === ma), r = ma && bcOf(ma), st = $('#st');
+  $('#pinWrap').style.display = d && d.canMa ? '' : 'none';
+  if (!d) { st.className = 'st'; st.innerHTML = '<div class="ic">i</div><div><small>Trạng thái tiếp nhận</small><b>Chọn đơn vị để kiểm tra</b><small>Chọn tên ở ô trên hoặc tại danh sách bên cạnh.</small></div>'; }
+  else if (r) { st.className = 'st ok'; st.innerHTML = `<div class="ic">✓</div><div><small>Trạng thái tiếp nhận</small><b>Đã báo cáo</b><small>Gửi lúc ${esc(r.thoiDiem)} · lần ${r.soLan} · người báo cáo: ${esc(r.nguoiBC || '—')}. Có thể gửi điều chỉnh.</small></div>`; }
+  else { st.className = 'st no'; st.innerHTML = `<div class="ic">!</div><div><small>Trạng thái tiếp nhận</small><b>Chưa báo cáo</b><small>Hạn gửi: ${esc(D.cauHinh.HAN_GUI || '—')}.</small></div>`; }
+  $('#gui').textContent = r ? 'Gửi báo cáo điều chỉnh' : 'Gửi báo cáo';
+  tinh();
+}
+function napForm(ma) {
+  const r = bcOf(ma), nhap = ls.get('nhap.' + ma);
+  const v = r ? { a: r.a, cap: r.capTK, b: r.b, nenTang: r.nenTang, nguoi: r.nguoiBC, dt: r.dienThoai, ghiChu: r.ghiChu } : (nhap || {});
+  ['a', 'cap', 'b', 'nenTang', 'nguoi', 'dt', 'ghiChu'].forEach(k => $('#' + k).value = v[k] ?? '');
+  $('#pin').value = '';
+}
+const so = id => { const s = $('#' + id).value.trim().replace(/[.\s]/g, ''); return /^\d+$/.test(s) ? Number(s) : null; };
+function tinh() {
+  const a = so('a'), cap = so('cap'), b = so('b'), m = $('#rMsg');
+  let loi = '';
+  if (a === null || cap === null || b === null) loi = 'Nhập đủ ba số liệu hợp lệ (b ≤ đã cấp ≤ a).';
+  else if (a <= 0) loi = 'Tổng số CBCC phải lớn hơn 0.';
+  else if (cap > a) loi = 'Số được cấp tài khoản đang vượt tổng số CBCC (a).';
+  else if (b > cap) loi = 'Số sử dụng đủ điều kiện (b) đang vượt số được cấp tài khoản.';
+  if (loi) { ['rTyLe', 'rChua'].forEach(i => $('#' + i).textContent = '—'); $('#rDiem').textContent = `— / ${fmt(diemMax(), 2)}`; $('#rBar').style.width = 0;
+    m.textContent = loi; m.className = 'm' + (a !== null || cap !== null || b !== null ? ' err' : ''); }
+  else { const p = pct(b, a); $('#rTyLe').textContent = fmt(p, 2) + '%'; $('#rDiem').textContent = `${fmt(b / a * diemMax(), 2)} / ${fmt(diemMax(), 2)}`;
+    $('#rChua').textContent = fmt(a - b); $('#rBar').style.width = p + '%'; m.textContent = 'Số liệu hợp lệ. Kiểm tra lại trước khi gửi.'; m.className = 'm'; }
+  $('#gui').disabled = !!loi || !$('#dv').value || !$('#nguoi').value.trim();
+  if (!loi && !$('#nguoi').value.trim()) { m.textContent = 'Nhập họ tên người báo cáo để gửi.'; }
+}
+
+/* ---------- sự kiện ---------- */
+$('#dv').addEventListener('change', e => { chon = e.target.value; if ($('#nho').checked) ls.set('dv', chon); napForm(chon); veTrangThai(); veDS(); });
+$('#nho').checked = !!ls.get('dv');
+$('#nho').addEventListener('change', e => e.target.checked ? ls.set('dv', $('#dv').value) : ls.del('dv'));
+['a', 'cap', 'b', 'nenTang', 'nguoi', 'dt', 'ghiChu'].forEach(id => $('#' + id).addEventListener('input', () => {
+  tinh(); const ma = $('#dv').value; if (ma) ls.set('nhap.' + ma, Object.fromEntries(['a', 'cap', 'b', 'nenTang', 'nguoi', 'dt', 'ghiChu'].map(k => [k, $('#' + k).value])));
+}));
+$('#xoa').addEventListener('click', () => { ['a', 'cap', 'b', 'nenTang', 'ghiChu'].forEach(k => $('#' + k).value = ''); ls.del('nhap.' + $('#dv').value); tinh(); });
+$('#tb').addEventListener('click', e => { const tr = e.target.closest('tr[data-ma]'); if (!tr) return; $('#dv').value = tr.dataset.ma; $('#dv').dispatchEvent(new Event('change')); $('#dv').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { loc = b.dataset.l; veDS(); } });
+$$('.kpi a[data-loc]').forEach(a => a.addEventListener('click', () => { loc = a.dataset.loc; veDS(); $('#danhSach').scrollIntoView({ behavior: 'smooth' }); }));
+$('#tim').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); veDS(); });
+$('#capNhat').addEventListener('click', () => tai(true));
+$('#gui').addEventListener('click', async () => {
+  const ma = $('#dv').value, d = D.donVi.find(x => x.ma === ma), r = bcOf(ma);
+  if (r && !confirm(`${d.ten} đã gửi báo cáo lúc ${r.thoiDiem}.\nGửi bản điều chỉnh sẽ thay thế số liệu cũ. Tiếp tục?`)) return;
+  const btn = $('#gui'); btn.disabled = true; btn.textContent = 'Đang gửi...';
+  try {
+    D = await api({ action: 'submit', ma, a: so('a'), capTK: so('cap'), b: so('b'), nenTang: $('#nenTang').value.trim(), nguoiBC: $('#nguoi').value.trim(), dienThoai: $('#dt').value.trim(), ghiChu: $('#ghiChu').value.trim(), pin: $('#pin').value });
+    ls.del('nhap.' + ma); ve(); toast(`Đã tiếp nhận báo cáo của ${d.ten}.`);
+  } catch (err) { toast('Không gửi được: ' + err.message, true); veTrangThai(); }
+});
+
+/* ---------- xuất báo cáo thống kê ---------- */
+$('#btnXuat').addEventListener('click', () => { if (!D) return; const t = tongHop(); $('#dlgMeta').textContent = `Số liệu tại thời điểm ${D.capNhat}: ${t.da}/${t.tong} đơn vị đã báo cáo.`; $('#dlg').showModal(); });
+$('#dlg').addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === e.currentTarget) $('#dlg').close(); const o = e.target.closest('[data-x]'); if (o) { $('#dlg').close(); ({ xlsx: xuatXlsx, doc: xuatDoc, in: xuatIn, csv: xuatCsv })[o.dataset.x](); } });
+
+function bang() {
+  return D.donVi.map((d, i) => { const r = bcOf(d.ma);
+    return { stt: i + 1, ten: d.ten, nhom: d.nhom, r, a: r ? r.a : '', cap: r ? r.capTK : '', b: r ? r.b : '', tyLe: r ? +pct(r.b, r.a).toFixed(2) : '', diem: r ? +(r.b / r.a * diemMax()).toFixed(2) : '', chua: r ? r.a - r.b : '' }; });
+}
+const ngayFile = () => { const n = new Date(), p = x => String(x).padStart(2, '0'); return `${n.getFullYear()}${p(n.getMonth() + 1)}${p(n.getDate())}`; };
+function taiFile(blob, ten) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ten; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+
+function xuatXlsx() {
+  if (!window.XLSX) { toast('Chưa tải được thư viện Excel; dùng Dữ liệu thô (.csv) hoặc kiểm tra kết nối mạng.', true); return; }
+  const c = D.cauHinh, t = tongHop(), rows = bang();
+  const H = ['STT', 'Phòng chuyên môn, đơn vị', 'Nhóm', 'Tổng số CBCC (a)', 'Số được cấp tài khoản', 'Số sử dụng đủ điều kiện (b)', 'Tỷ lệ đạt (%)', 'Điểm dự kiến', 'CBCC chưa đáp ứng', 'Trạng thái', 'Nền tảng AI sử dụng', 'Người báo cáo', 'Điện thoại', 'Thời điểm gửi', 'Ghi chú, đề xuất'];
+  const aoa = [['ỦY BAN NHÂN DÂN PHƯỜNG THỚI HÒA'], [`BẢNG THỐNG KÊ ${String(c.TIEU_DE || '').toUpperCase()}`], [`${c.KY_BAO_CAO || ''} · ${c.CAN_CU || ''} · Số liệu tại thời điểm ${D.capNhat}`], [], H];
+  rows.forEach(x => aoa.push([x.stt, x.ten, x.nhom, x.a, x.cap, x.b, x.tyLe, x.diem, x.chua, x.r ? 'Đã báo cáo' : 'Chưa báo cáo', x.r ? x.r.nenTang : '', x.r ? x.r.nguoiBC : '', x.r ? x.r.dienThoai : '', x.r ? x.r.thoiDiem : '', x.r ? x.r.ghiChu : '']));
+  aoa.push(['', 'TỔNG CỘNG TOÀN PHƯỜNG', `${t.da}/${t.tong} đơn vị`, t.a, t.cap, t.b, t.a ? +t.tyLe.toFixed(2) : '', t.a ? +t.diem.toFixed(2) : '', t.a - t.b, `Tiếp nhận ${fmt(t.tiepNhan, 2)}%`]);
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!merges'] = [0, 1, 2].map(r => ({ s: { r, c: 0 }, e: { r, c: 14 } }));
+  ws['!cols'] = [5, 42, 16, 12, 12, 14, 11, 10, 12, 14, 28, 22, 13, 20, 40].map(w => ({ wch: w }));
+  ws['!autofilter'] = { ref: `A5:O${5 + rows.length}` };
+  const chua = rows.filter(x => !x.r), ws2 = XLSX.utils.aoa_to_sheet([['DANH SÁCH ĐƠN VỊ CHƯA BÁO CÁO'], [`Tính đến ${D.capNhat} · Hạn gửi ${c.HAN_GUI || ''}`], [], ['STT', 'Phòng chuyên môn, đơn vị', 'Nhóm']].concat(chua.length ? chua.map((x, i) => [i + 1, x.ten, x.nhom]) : [['', 'Tất cả đơn vị đã báo cáo', '']]));
+  ws2['!cols'] = [{ wch: 5 }, { wch: 45 }, { wch: 18 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Thong ke'); XLSX.utils.book_append_sheet(wb, ws2, 'Chua bao cao');
+  XLSX.writeFile(wb, `Thong ke AI cong vu phuong Thoi Hoa ${ngayFile()}.xlsx`);
+  toast('Đã xuất bảng thống kê Excel.');
+}
+function xuatCsv() {
+  const rows = bang(), H = ['STT', 'Đơn vị', 'Nhóm', 'Tổng số CBCC (a)', 'Số được cấp tài khoản', 'Số sử dụng đủ điều kiện (b)', 'Tỷ lệ đạt (%)', 'Điểm dự kiến', 'Trạng thái', 'Nền tảng AI', 'Người báo cáo', 'Điện thoại', 'Thời điểm gửi', 'Ghi chú'];
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const s = [H].concat(rows.map(x => [x.stt, x.ten, x.nhom, x.a, x.cap, x.b, x.tyLe, x.diem, x.r ? 'Đã báo cáo' : 'Chưa báo cáo', x.r?.nenTang, x.r?.nguoiBC, x.r?.dienThoai, x.r?.thoiDiem, x.r?.ghiChu])).map(r => r.map(q).join(',')).join('\r\n');
+  taiFile(new Blob(['\ufeff' + s], { type: 'text/csv;charset=utf-8' }), `Du lieu AI cong vu phuong Thoi Hoa ${ngayFile()}.csv`);
+}
+
+function vanBan() {
+  const c = D.cauHinh, t = tongHop(), rows = bang(), n = new Date(), da = rows.filter(x => x.r), chua = rows.filter(x => !x.r);
+  const xep = da.slice().sort((x, y) => y.tyLe - x.tyLe), cao = xep.filter(x => x.tyLe >= 100), thap = xep.filter(x => x.tyLe < 80);
+  const nenTang = [...new Set(da.flatMap(x => String(x.r.nenTang || '').split(/[,;\n]+/).map(s => s.trim()).filter(Boolean)))];
+  const deXuat = da.filter(x => x.r.ghiChu);
+  const ky = (c.CHUC_VU_KY || 'KT. CHỦ TỊCH\nPHÓ CHỦ TỊCH').split('\n').map(esc).join('<br>');
+  const td = 'border:1px solid #000;padding:4px 5px;font-size:12pt';
+  const tr = rows.map(x => `<tr><td style="${td};text-align:center">${x.stt}</td><td style="${td}">${esc(x.ten)}</td><td style="${td};text-align:center">${x.r ? fmt(x.a) : '-'}</td><td style="${td};text-align:center">${x.r ? fmt(x.cap) : '-'}</td><td style="${td};text-align:center">${x.r ? fmt(x.b) : '-'}</td><td style="${td};text-align:center">${x.r ? fmt(x.tyLe, 2) : '-'}</td><td style="${td};text-align:center">${x.r ? fmt(x.diem, 2) : '-'}</td><td style="${td};text-align:center">${x.r ? 'Đã BC' : 'Chưa BC'}</td></tr>`).join('');
+  const p = 'margin:0 0 6pt;text-indent:1cm;text-align:justify;line-height:1.3';
+  const ten = x => x.map(y => y.ten).join('; ');
+  return `<table style="width:100%;border-collapse:collapse;font-size:13pt"><tr>
+<td style="width:40%;text-align:center;vertical-align:top">ỦY BAN NHÂN DÂN<br><b>PHƯỜNG THỚI HÒA</b><br>―――――<br>Số: &nbsp; &nbsp; &nbsp; /BC-UBND</td>
+<td style="text-align:center;vertical-align:top"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><br><b style="font-size:14pt">Độc lập - Tự do - Hạnh phúc</b><br>――――――――――――<br><i>Thới Hòa, ngày &nbsp; &nbsp; tháng ${n.getMonth() + 1} năm ${n.getFullYear()}</i></td></tr></table>
+<p style="text-align:center;margin:18pt 0 0;font-size:14pt"><b>BÁO CÁO</b></p>
+<p style="text-align:center;margin:0 0 4pt;font-size:14pt"><b>Kết quả sử dụng trí tuệ nhân tạo (AI) trong hoạt động công vụ<br>${esc(c.KY_BAO_CAO || '')}</b></p><p style="text-align:center;margin:0 0 14pt">―――――</p>
+<p style="${p}">Thực hiện ${esc(c.CAN_CU || 'tiêu chí đánh giá cải cách hành chính')}, Ủy ban nhân dân phường Thới Hòa báo cáo kết quả sử dụng trí tuệ nhân tạo (AI) trong hoạt động công vụ của các phòng chuyên môn, đơn vị thuộc phường như sau:</p>
+<p style="${p}"><b>I. TÌNH HÌNH TIẾP NHẬN BÁO CÁO</b></p>
+<p style="${p}">Tính đến thời điểm ${esc(D.capNhat)}, có ${t.da}/${t.tong} phòng chuyên môn, đơn vị đã gửi báo cáo, đạt tỷ lệ ${fmt(t.tiepNhan, 2)}%.${chua.length ? ` Còn ${chua.length} đơn vị chưa báo cáo: ${esc(ten(chua))}.` : ' Tất cả các đơn vị đã gửi báo cáo đúng yêu cầu.'}</p>
+<p style="${p}"><b>II. KẾT QUẢ SỬ DỤNG AI CÔNG VỤ</b></p>
+<p style="${p}">1. Tổng số cán bộ, công chức, viên chức thuộc phạm vi đánh giá (a): ${fmt(t.a)} người; số người được cấp tài khoản: ${fmt(t.cap)} người (đạt ${fmt(pct(t.cap, t.a), 2)}%); số người sử dụng đủ điều kiện (b): ${fmt(t.b)} người.</p>
+<p style="${p}">2. Tỷ lệ cán bộ, công chức, viên chức sử dụng AI công vụ đủ điều kiện toàn phường (b/a) đạt ${fmt(t.tyLe, 2)}%; điểm dự kiến ${fmt(t.diem, 2)}/${fmt(diemMax(), 2)} điểm. Số cán bộ, công chức, viên chức chưa đáp ứng đủ điều kiện: ${fmt(t.a - t.b)} người.</p>
+${cao.length ? `<p style="${p}">3. Các đơn vị đạt tỷ lệ 100%: ${esc(ten(cao))}.</p>` : ''}
+${thap.length ? `<p style="${p}">${cao.length ? 4 : 3}. Các đơn vị có tỷ lệ dưới 80% cần tiếp tục đôn đốc: ${esc(thap.map(x => `${x.ten} (${fmt(x.tyLe, 2)}%)`).join('; '))}.</p>` : ''}
+${nenTang.length ? `<p style="${p}">Các nền tảng AI đang được sử dụng: ${esc(nenTang.join(', '))}.</p>` : ''}
+<p style="${p}"><i>(Chi tiết theo Phụ lục kèm theo)</i></p>
+<p style="${p}"><b>III. KHÓ KHĂN, VƯỚNG MẮC VÀ ĐỀ XUẤT</b></p>
+${deXuat.length ? deXuat.map(x => `<p style="${p}">- ${esc(x.ten)}: ${esc(x.r.ghiChu)}</p>`).join('') : `<p style="${p}">…………………………………………………………………………</p>`}
+<p style="${p}"><b>IV. NHIỆM VỤ, GIẢI PHÁP THỜI GIAN TỚI</b></p>
+<p style="${p}">- Tiếp tục cấp tài khoản cho 100% cán bộ, công chức, viên chức; tổ chức tập huấn, hướng dẫn kỹ năng sử dụng AI trong xử lý công việc.</p>
+<p style="${p}">- Các phòng chuyên môn, đơn vị đôn đốc cán bộ, công chức, viên chức chưa đáp ứng đủ điều kiện; ${esc(c.DON_VI_DAU_MOI || 'Phòng Văn hóa - Xã hội')} theo dõi, tổng hợp kết quả định kỳ.</p>
+<p style="${p}">Trên đây là báo cáo kết quả sử dụng AI công vụ của Ủy ban nhân dân phường Thới Hòa./.</p>
+<table style="width:100%;border-collapse:collapse;margin-top:10pt"><tr><td style="width:50%;vertical-align:top;font-size:11pt"><b><i>Nơi nhận:</i></b><br>- ……………;<br>- Chủ tịch, các PCT UBND phường;<br>- Các phòng chuyên môn, đơn vị;<br>- Lưu: VT, VHXH.</td>
+<td style="text-align:center;vertical-align:top;font-size:14pt"><b>${ky}</b><br><br><br><br><br><b>${esc(c.NGUOI_KY || '')}</b></td></tr></table>
+<p style="text-align:center;margin:0;font-size:14pt;page-break-before:always"><b>PHỤ LỤC</b></p>
+<p style="text-align:center;margin:0 0 10pt"><b>Số liệu kết quả sử dụng AI công vụ của các phòng chuyên môn, đơn vị</b><br><i>(Kèm theo Báo cáo số &nbsp; &nbsp; /BC-UBND ngày &nbsp; &nbsp; /${n.getMonth() + 1}/${n.getFullYear()} của UBND phường Thới Hòa)</i></p>
+<table style="width:100%;border-collapse:collapse"><thead><tr style="font-weight:bold"><td style="${td};text-align:center">STT</td><td style="${td};text-align:center">Phòng chuyên môn, đơn vị</td><td style="${td};text-align:center">Tổng số CBCC (a)</td><td style="${td};text-align:center">Được cấp tài khoản</td><td style="${td};text-align:center">Sử dụng đủ điều kiện (b)</td><td style="${td};text-align:center">Tỷ lệ (%)</td><td style="${td};text-align:center">Điểm dự kiến</td><td style="${td};text-align:center">Tình trạng</td></tr></thead>
+<tbody>${tr}<tr style="font-weight:bold"><td style="${td}"></td><td style="${td}">Tổng cộng</td><td style="${td};text-align:center">${fmt(t.a)}</td><td style="${td};text-align:center">${fmt(t.cap)}</td><td style="${td};text-align:center">${fmt(t.b)}</td><td style="${td};text-align:center">${t.a ? fmt(t.tyLe, 2) : '-'}</td><td style="${td};text-align:center">${t.a ? fmt(t.diem, 2) : '-'}</td><td style="${td};text-align:center">${t.da}/${t.tong}</td></tr></tbody></table>`;
+}
+function xuatDoc() {
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page WordSection1{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.WordSection1{page:WordSection1}body{font-family:"Times New Roman";font-size:14pt}</style></head><body><div class="WordSection1">${vanBan()}</div></body></html>`;
+  taiFile(new Blob(['\ufeff' + html], { type: 'application/msword' }), `Bao cao AI cong vu phuong Thoi Hoa ${ngayFile()}.doc`);
+  toast('Đã tải dự thảo báo cáo (Word).');
+}
+function xuatIn() {
+  const w = window.open('', '_blank'); if (!w) { toast('Trình duyệt chặn cửa sổ mới; cho phép cửa sổ bật lên rồi thử lại.', true); return; }
+  w.document.write(`<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Bao cao AI cong vu phuong Thoi Hoa</title><style>@page{size:A4;margin:20mm 15mm 20mm 30mm}body{font-family:"Times New Roman",serif;font-size:14pt;color:#000;margin:0}@media screen{body{max-width:165mm;margin:20px auto;padding:0 10px}}</style></head><body>${vanBan()}<script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+
+/* ---------- tải dữ liệu ---------- */
+async function tai(bao) {
+  const b = $('#capNhat'); b.disabled = true;
+  try { D = await api({ action: 'data' }); ve(); if (bao) toast('Đã cập nhật số liệu mới nhất.'); }
+  catch (err) { $('#meta').textContent = 'Không tải được dữ liệu: ' + err.message; if (!D) $('#tb').innerHTML = `<tr><td colspan="5" class="load">Không tải được dữ liệu từ Google Sheet. ${esc(err.message)}</td></tr>`; toast('Không tải được dữ liệu: ' + err.message, true); }
+  finally { b.disabled = false; }
+}
+if (DEMO) $('#demo').style.display = 'block';
+tai().then(() => { if ($('#dv').value) { napForm($('#dv').value); veTrangThai(); } });
+if (!DEMO) setInterval(() => { if (!document.hidden && !$('#dlg').open) tai(); }, 60000);
+</script>
+</body></html>
