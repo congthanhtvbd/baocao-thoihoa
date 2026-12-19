@@ -62,7 +62,7 @@ Mỗi lần sửa `cau-hinh.js`, tải tệp mới lên đè tệp cũ; trang t�
 
 ## Báo cáo kết quả sử dụng AI công vụ (`ai-congvu/`)
 
-Trang theo mô hình trang báo cáo cấp xã của Sở KH&CN (tiêu chí 7.2.3), áp dụng cho 7 phòng chuyên môn, đơn vị của phường; số liệu ghi trực tiếp vào Google Sheet qua Apps Script (giống `csdl/`).
+Trang theo mô hình trang báo cáo cấp xã của Sở KH&CN (tiêu chí 7.2.3), áp dụng cho 4 đầu mối: Văn phòng HĐND và UBND, Phòng KT-HT-ĐT, Phòng VHXH, Trung tâm Phục vụ hành chính công; số liệu ghi vào Google Sheet riêng **"Báo cáo AI công vụ"** qua Apps Script.
 
 | Tệp | Nội dung |
 |---|---|
